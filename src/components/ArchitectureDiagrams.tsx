@@ -175,9 +175,55 @@ function CoReadDiagram() {
   );
 }
 
+function AgenticRagDiagram() {
+  return (
+    <Diagram
+      viewBox="0 0 760 270"
+      label="User queries route through a markdown-structure RAG retriever with a validated distance cutoff and an MCP tool-calling loop before a multi-signal guardrail scores confidence."
+      caption={
+        <>
+          <b className="text-charcoal font-semibold">AI 201 &amp; ContextLens.</b> Retrieval chunks on document headers
+          and enforces an explicit distance cutoff (0.452 in-corpus vs. 0.754 out-of-scope) before the agent invokes
+          typed MCP tools, with a fallback constraint-relaxation retry and multi-signal guardrail.
+        </>
+      }
+    >
+      {arrow}
+      <rect x="20" y="34" width="130" height="46" rx="8" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text x="85" y="61" textAnchor="middle" fontSize="12" fontWeight={600} fill="currentColor">Query / Context</text>
+
+      <line x1="150" y1="57" x2="196" y2="57" className="text-tufts-blue" stroke="currentColor" strokeWidth="1.6" markerEnd="url(#arch-arrow)" />
+
+      <rect x="198" y="18" width="176" height="78" rx="10" className="text-tufts-blue" fill="currentColor" fillOpacity={0.08} stroke="currentColor" strokeWidth="1.6" />
+      <text x="212" y="36" fontSize="9" fontWeight={700} letterSpacing="0.05em" className="text-tufts-blue" fill="currentColor">RAG + CUTOFF</text>
+      <text x="286" y="56" textAnchor="middle" fontSize="11" fontWeight={600} fill="currentColor">Header Chunking</text>
+      <text x="286" y="74" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity={0.7}>hybrid search · dist &lt; 0.45</text>
+
+      <line x1="374" y1="57" x2="420" y2="57" className="text-tufts-blue" stroke="currentColor" strokeWidth="1.6" markerEnd="url(#arch-arrow)" />
+
+      <rect x="422" y="18" width="150" height="78" rx="10" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text x="436" y="36" fontSize="9" fontWeight={700} letterSpacing="0.05em" fill="currentColor" opacity={0.6}>AGENT + MCP</text>
+      <text x="497" y="56" textAnchor="middle" fontSize="11" fontWeight={600} fill="currentColor">Typed Tool Suite</text>
+      <text x="497" y="74" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity={0.7}>looser-retry on 0 hits</text>
+
+      <line x1="572" y1="57" x2="612" y2="57" stroke="currentColor" strokeWidth="1.6" markerEnd="url(#arch-arrow)" />
+
+      <rect x="614" y="24" width="126" height="66" rx="10" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text x="677" y="52" textAnchor="middle" fontSize="11" fontWeight={600} fill="currentColor">Guardrail / Eval</text>
+      <text x="677" y="70" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity={0.7}>audit trail + unsure</text>
+
+      <line x1="286" y1="96" x2="286" y2="152" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 3" opacity={0.5} />
+      <rect x="198" y="154" width="374" height="58" rx="8" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <text x="214" y="176" fontSize="10.5" fontWeight={700} fill="currentColor">Sandboxed Verification</text>
+      <text x="214" y="195" fontSize="9.5" fill="currentColor" opacity={0.65}>LLM-authored tests execute in isolation (ContextLens) · signals abstain on disagreement</text>
+    </Diagram>
+  );
+}
+
 export default function ArchitectureDiagrams() {
   return (
     <div className="space-y-10">
+      <AgenticRagDiagram />
       <InboundDiagram />
       <QuantFolioDiagram />
       <CoReadDiagram />

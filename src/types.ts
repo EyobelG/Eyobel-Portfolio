@@ -10,6 +10,8 @@ export interface Project {
   marketplace?: string;
   liveUrl?: string;
   impact?: string;
+  metricBadge?: string;
+  coursework?: boolean;
   image?: string;
 }
 

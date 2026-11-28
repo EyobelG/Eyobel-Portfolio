@@ -181,7 +181,22 @@ export const PROJECTS_DATA: Project[] = [
       "Ranked in the top 3 of the entire class on the Gradescope leaderboard."
     ],
     tech: ["Python", "scikit-learn", "Hugging Face Transformers", "DeBERTa", "PyTorch", "Tufts HPC"],
+    metricBadge: "Top 3 · 0.7726 AUROC",
     impact: "Ranked in the top 3 of the entire class on the Gradescope leaderboard with a 0.7726 test AUROC using a fine-tuned DeBERTa model and robust author-grouped cross-validation."
+  },
+  {
+    id: "proj-cs135-b",
+    title: "Skin Lesion Malignancy Classification — Tufts CS 135 (Project B)",
+    category: "Machine Learning",
+    tags: ["Machine Learning", "Computer Vision", "XGBoost", "Random Forest"],
+    description: "Built a binary classifier (malignant vs. benign skin lesion) over the PAD-UFES-20 clinical and dermoscopic image dataset (1,515 patients, 256×256 RGB images plus 8 clinical features).",
+    details: [
+      "Engineered image features combined with clinical metadata and tuned a Random Forest via cross-validated hyperparameter search.",
+      "Combined engineered image features with an XGBoost classifier, achieving test AUROC 0.957, balanced accuracy 0.904, and F1 0.948 on the Gradescope leaderboard (scored by minimum AUROC across age groups)."
+    ],
+    tech: ["Python", "XGBoost", "Random Forest", "scikit-learn", "Image Processing"],
+    metricBadge: "0.957 Test AUROC",
+    impact: "Achieved 0.957 test AUROC, 0.904 balanced accuracy, and 0.948 F1 while guarding against age-skewed performance."
   },
   {
     id: "proj-quantfolio",
@@ -217,22 +232,22 @@ export const PROJECTS_DATA: Project[] = [
     ],
     tech: ["TypeScript", "React", "Data Visualization", "CSS Animation", "Vercel"],
     liveUrl: "https://website-jade-eta-97.vercel.app/",
+    metricBadge: "IEEE P7802 · Live",
     impact: "Front-end work on an active research project: gives the IEEE P7802 working group a public explanation of the SCOOP core model. The standard and platform are the working group's."
   },
   {
-    id: "proj-ml-reading-level",
-    title: "Reading-Level Difficulty Classification",
-    category: "Machine Learning",
-    tags: ["NLP", "Transformers", "Model Evaluation"],
-    description: "Built a text-classification ML pipeline to predict reading difficulty (lower-level vs. upper-level) across thousands of Project Gutenberg passages, for Tufts CS 135.",
+    id: "proj-inbound",
+    title: "Inbound: Geospatial Location Discovery",
+    category: "Web Apps",
+    tags: ["Full-Stack", "PostgreSQL", "PostGIS", "Row-Level Security"],
+    description: "Built a full-stack Next.js 15 (App Router, React 19) location discovery platform backed by Cloud SQL for PostgreSQL with PostGIS, MapLibre GL, and Firebase Auth.",
     details: [
-      "Baseline (Problem 1): Bag-of-Words (CountVectorizer) features into L2-regularized Logistic Regression (C=0.01).",
-      "Caught and fixed a cross-validation data leak caused by author repetition across folds by switching to author-grouped 5-fold CV, so held-out scores reflect genuine generalization rather than memorized author style.",
-      "Deep model (Problem 2): fine-tuned `deberta-v3-large` end-to-end on Tufts HPC GPU nodes with 10-fold author-grouped CV (learning rate 4e-6).",
-      "Achieved 0.792 CV AUROC and 0.7726 test AUROC - ranked top 3 of the entire class on the Gradescope leaderboard."
+      "Designed an 11-table relational schema secured by 22 row-level-security policies enforced via a withUser() transaction helper, with 21 indexes (including GiST spatial indexes), 6 Postgres enums, and versioned SQL migrations.",
+      "Integrates Firebase Auth for identity and MapLibre GL with OpenFreeMap for low-latency tile rendering."
     ],
-    tech: ["Python", "scikit-learn", "PyTorch", "HuggingFace Transformers", "deberta-v3-large", "Tufts HPC"],
-    impact: "Top-3 class result built on a methodology fix most submissions missed: grouping cross-validation splits by author to stop leakage from inflating the score."
+    tech: ["Next.js 15", "React 19", "PostgreSQL", "PostGIS", "Firebase Auth", "MapLibre GL"],
+    metricBadge: "11 Tables · 22 RLS",
+    impact: "Enforces authorization at the database boundary via 22 RLS policies so no application-route omission can leak user rows."
   },
   {
     id: "proj-raft",
@@ -307,6 +322,7 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: "proj-5",
+    coursework: true,
     title: "files4pix: Binary File Recovery",
     category: "Systems",
     tags: ["Data Recovery", "C", "Bit Manipulation"],
@@ -321,6 +337,7 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: "proj-6",
+    coursework: true,
     title: "Locality: Cache-Optimized Image Processor",
     category: "Systems",
     tags: ["C", "Computer Architecture", "Hardware Cache"],
@@ -335,6 +352,7 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: "proj-7",
+    coursework: true,
     title: "UMASM: Macro Assembly & RPN Calculator",
     category: "Systems",
     tags: ["Assembly", "Compilers", "Virtual Machines"],
@@ -349,6 +367,7 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: "proj-8",
+    coursework: true,
     title: "Metro Transit Simulator",
     category: "Theory/Math",
     tags: ["Data Structures", "C++", "Simulation"],
@@ -363,6 +382,7 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: "proj-9",
+    coursework: true,
     title: "Binary Bomb Reverse Engineering",
     category: "Systems",
     tags: ["Security", "Reverse Engineering", "Assembly"],
@@ -377,6 +397,7 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: "proj-10",
+    coursework: true,
     title: "Typewriter: Back-end Text Editor Engine",
     category: "Systems",
     tags: ["Data Structures", "C++", "Low-Level Design"],

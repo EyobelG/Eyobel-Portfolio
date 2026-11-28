@@ -266,9 +266,16 @@ function BentoProjectCard({
                 </div>
               )}
 
-              <span className="font-mono text-[10px] tracking-widest text-charcoal-light uppercase font-semibold">
-                {project.category}
-              </span>
+              <div className="flex flex-col items-end gap-1.5">
+                <span className="font-mono text-[10px] tracking-widest text-charcoal-light uppercase font-semibold">
+                  {project.category}
+                </span>
+                {project.metricBadge && (
+                  <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">
+                    {project.metricBadge}
+                  </span>
+                )}
+              </div>
             </div>
 
             <h4 className={`font-serif ${featured ? "text-2xl" : "text-xl"} text-charcoal font-semibold group-hover:text-williams-purple dark:group-hover:text-williams-gold transition-colors mb-2 leading-snug`}>
@@ -345,14 +352,20 @@ function getBentoSpan(index: number, total: number): { spanClass: string; featur
 
 export default function ProjectGrid() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [showCoursework, setShowCoursework] = useState<boolean>(false);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   const categories = ["All", "Systems", "Theory/Math", "Web Apps", "Machine Learning"];
 
-  const filteredProjects =
+  const categoryMatches =
     selectedCategory === "All"
       ? PROJECTS_DATA
       : PROJECTS_DATA.filter((p) => p.category === selectedCategory);
+
+  const courseworkCount = categoryMatches.filter((p) => p.coursework).length;
+  const filteredProjects = showCoursework
+    ? categoryMatches
+    : categoryMatches.filter((p) => !p.coursework);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -411,6 +424,20 @@ export default function ProjectGrid() {
           );
         })}
       </motion.div>
+
+      {courseworkCount > 0 && (
+        <div className="flex justify-center pt-2">
+          <button
+            type="button"
+            onClick={() => setShowCoursework((prev) => !prev)}
+            className="px-4 py-2 rounded-xl border border-cream-border bg-cream-card/60 font-mono text-xs text-charcoal-light hover:text-charcoal hover:border-williams-purple/40 dark:hover:border-williams-gold/40 transition cursor-pointer"
+          >
+            {showCoursework
+              ? `Hide earlier systems coursework (${courseworkCount})`
+              : `Show earlier systems coursework (${courseworkCount})`}
+          </button>
+        </div>
+      )}
 
       {/* Expanded Project Modal Drawer */}
       <AnimatePresence>

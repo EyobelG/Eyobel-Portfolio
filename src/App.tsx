@@ -482,16 +482,32 @@ export default function App() {
                 <h5 className="font-mono text-[10px] font-bold uppercase text-charcoal-light tracking-wider">Fast Profiling Details</h5>
                 <div className="space-y-4">
                   <div>
+                    <span className="text-[10px] text-charcoal-light font-mono block">AI &amp; ML PERFORMANCE</span>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection("projects")}
+                      className="text-left text-xl font-serif font-bold text-tufts-blue-light hover:underline cursor-pointer"
+                    >
+                      Top-3 ML · 100% AI 201
+                    </button>
+                  </div>
+                  <div>
+                    <span className="text-[10px] text-charcoal-light font-mono block">UPSTREAM OPEN SOURCE</span>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection("opensource")}
+                      className="text-left text-sm font-mono font-semibold text-emerald-600 dark:text-emerald-300 hover:underline cursor-pointer"
+                    >
+                      4 Merged PRs (career-ops, Apache Comet)
+                    </button>
+                  </div>
+                  <div>
                     <span className="text-[10px] text-charcoal-light font-mono block">CO-AUTHORED PUBLICATIONS</span>
-                    <span className="text-2xl font-serif font-bold text-tufts-blue-light">4 Peer Papers</span>
+                    <span className="text-sm font-sans font-semibold text-charcoal">4 Peer Papers · Williams BA / Tufts MS</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-charcoal-light font-mono block">ALMA MATER HERITAGE</span>
-                    <span className="text-sm font-sans font-semibold text-charcoal">Williams College BA • Tufts MS</span>
-                  </div>
-                  <div>
-                    <span className="text-[10px] text-charcoal-light font-mono block">COMPILER PROJECTS</span>
-                    <span className="text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-200 bg-zinc-200/50 dark:bg-zinc-800/60 border border-zinc-300 dark:border-zinc-700/50 px-2 py-0.5 rounded-lg">32-bit Virtual Machine</span>
+                    <span className="text-[10px] text-charcoal-light font-mono block">SYSTEMS ARTIFACTS</span>
+                    <span className="text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-200 bg-zinc-200/50 dark:bg-zinc-800/60 border border-zinc-300 dark:border-zinc-700/50 px-2 py-0.5 rounded-lg">32-bit VM (33x Speedup)</span>
                   </div>
                 </div>
               </div>
@@ -568,7 +584,7 @@ export default function App() {
               </div>
             </div>
             <p className="text-sm text-charcoal-light max-w-2xl">
-              Three diagrams, each drawing one real decision from a shipped project - not a component-tree inventory.
+              Four diagrams, each drawing one real decision from a shipped project - not a component-tree inventory.
             </p>
             <ArchitectureDiagrams />
           </section>
