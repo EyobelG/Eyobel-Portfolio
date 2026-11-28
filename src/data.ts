@@ -890,3 +890,80 @@ export const CERTIFICATIONS: Certification[] = [
     link: "https://www.citiprogram.org/verify/?w0ac48d32-ae96-442e-96e8-4b55afe7f7b8-37250811"
   }
 ];
+
+export const OPEN_SOURCE_DATA: import("./types").OpenSourceContribution[] = [
+  {
+    id: "career-ops",
+    project: "career-ops",
+    repo: "career-ops-hq/career-ops",
+    repoUrl: "https://github.com/career-ops-hq/career-ops",
+    date: "Nov 2026",
+    stack: ["Node.js", "Playwright", "Automated Testing"],
+    highlight: "Incremental Scan Persistence & Sweep-Floor Isolation",
+    summary:
+      "Refactored the Interamt browser scanner (scan-interamt.mjs) to flush results immediately after each keyword instead of buffering until sweep completion, preventing data loss on interrupted Playwright runs.",
+    details: [
+      "Isolated the full-sweep date floor in data/interamt-sweep-state.json so partial and --keyword runs never advance the global scan date past unsearched keywords.",
+      "Added regression tests (tests/scan-interamt-sweep-date-floor.test.mjs) simulating mid-sweep termination to prove state preservation."
+    ],
+    prs: [
+      {
+        number: "#7608",
+        title: "fix: flush Interamt scan results per-keyword, not at run end",
+        url: "https://github.com/career-ops-hq/career-ops/pull/7608",
+        mergedDate: "Nov 28, 2026"
+      }
+    ]
+  },
+  {
+    id: "datafusion-comet",
+    project: "Apache DataFusion Comet",
+    repo: "apache/datafusion-comet",
+    repoUrl: "https://github.com/apache/datafusion-comet",
+    date: "Nov 2026",
+    stack: ["Rust", "Apache Arrow", "Algorithms"],
+    highlight: "Zero-Regression Banded Levenshtein Refactor",
+    summary:
+      "Extracted duplicated ASCII and Unicode banded-Levenshtein-distance implementations into a single generic helper while preserving the existing ASCII fast path with no logic change.",
+    details: [
+      "Unified two parallel string-distance code paths into a clean generic implementation without regressing ASCII throughput."
+    ],
+    prs: [
+      {
+        number: "#7154",
+        title: "refactor: deduplicate ASCII and char paths in levenshtein_distance_with_threshold",
+        url: "https://github.com/apache/datafusion-comet/pull/7154",
+        mergedDate: "Nov 15, 2026"
+      }
+    ]
+  },
+  {
+    id: "scheme-cookbook",
+    project: "New Scheme Cookbook",
+    repo: "schemedoc/cookbook",
+    repoUrl: "https://github.com/schemedoc/cookbook",
+    date: "Oct 2026",
+    stack: ["R7RS Scheme", "Algorithms"],
+    highlight: "Linear-Time String Split & Recipe Correctness",
+    summary:
+      "Rewrote a quadratic string-split implementation into a linear single-pass walk (closing an open issue) and fixed four separate recipe bugs across R7RS Scheme examples.",
+    details: [
+      "Eliminated O(n^2) string-splitting overhead with a single-pass traversal.",
+      "Resolved an undefined-procedure call, an unbounded substring search, non-portable numeric equality, and invalid R7RS literal syntax."
+    ],
+    prs: [
+      {
+        number: "#79",
+        title: "Fix accidentally quadratic string-split",
+        url: "https://github.com/schemedoc/cookbook/pull/79",
+        mergedDate: "Oct 22, 2026"
+      },
+      {
+        number: "#78",
+        title: "Fix correctness bugs in four recipes",
+        url: "https://github.com/schemedoc/cookbook/pull/78",
+        mergedDate: "Oct 22, 2026"
+      }
+    ]
+  }
+];

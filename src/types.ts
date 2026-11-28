@@ -86,3 +86,23 @@ export interface Photo {
   location: string;
 }
 
+export interface OpenSourcePR {
+  number: string;
+  title: string;
+  url: string;
+  mergedDate: string;
+}
+
+export interface OpenSourceContribution {
+  id: string;
+  project: string;
+  repo: string;
+  repoUrl: string;
+  date: string;
+  stack: string[];
+  highlight: string;
+  summary: string;
+  details: string[];
+  prs: OpenSourcePR[];
+}
+
