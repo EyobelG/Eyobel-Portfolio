@@ -66,31 +66,74 @@ export default function OpenSourceSection() {
             transition={{ duration: 0.35, delay: idx * 0.06 }}
             className="group relative rounded-2xl border border-cream-border bg-cream-card/70 backdrop-blur-md p-6 transition-all hover:border-emerald-500/40 hover:shadow-[0_10px_30px_rgba(16,185,129,0.08)]"
           >
-            {/* Top Row: Repo + Status + PR Links */}
+            {/* Top Row: Logo + Repo + Status + PR Links */}
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex items-start gap-3.5">
+                {item.logo ? (
                   <a
-                    href={item.repoUrl}
+                    href={item.siteUrl || item.repoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-serif text-xl font-semibold text-charcoal hover:text-tufts-blue transition inline-flex items-center gap-1.5"
+                    className="shrink-0 mt-0.5"
+                    title={item.project}
                   >
-                    {item.project}
-                    <ExternalLink className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100" />
+                    <img
+                      src={item.logo}
+                      alt={`${item.project} logo`}
+                      className="w-10 h-10 rounded-xl border border-cream-border shadow-sm object-cover"
+                    />
                   </a>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
-                    <GitMerge className="w-3 h-3" />
-                    Merged · {item.date}
-                  </span>
-                </div>
+                ) : (
+                  <div className="w-10 h-10 rounded-xl border border-cream-border bg-cream-bg/70 flex items-center justify-center shrink-0 mt-0.5 text-emerald-500">
+                    <GitMerge className="w-5 h-5" />
+                  </div>
+                )}
 
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-charcoal-light">
-                  <span>{item.repo}</span>
-                  <span>•</span>
-                  <span className="text-williams-purple dark:text-williams-gold font-medium">
-                    {item.highlight}
-                  </span>
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <a
+                      href={item.siteUrl || item.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-serif text-xl font-semibold text-charcoal hover:text-tufts-blue transition inline-flex items-center gap-1.5"
+                    >
+                      {item.project}
+                      <ExternalLink className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100" />
+                    </a>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                      <GitMerge className="w-3 h-3" />
+                      Merged · {item.date}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-charcoal-light">
+                    <a
+                      href={item.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-charcoal transition"
+                    >
+                      {item.repo}
+                    </a>
+                    {item.siteUrl && (
+                      <>
+                        <span>•</span>
+                        <a
+                          href={item.siteUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-tufts-blue hover:underline inline-flex items-center gap-1"
+                        >
+                          {item.siteUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </>
+                    )}
+                    <span>•</span>
+                    <span className="text-williams-purple dark:text-williams-gold font-medium">
+                      {item.highlight}
+                    </span>
+                  </div>
                 </div>
               </div>
 

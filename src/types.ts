@@ -98,6 +98,8 @@ export interface OpenSourceContribution {
   project: string;
   repo: string;
   repoUrl: string;
+  siteUrl?: string;
+  logo?: string;
   date: string;
   stack: string[];
   highlight: string;

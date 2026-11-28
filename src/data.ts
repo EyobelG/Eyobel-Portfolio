@@ -897,6 +897,8 @@ export const OPEN_SOURCE_DATA: import("./types").OpenSourceContribution[] = [
     project: "career-ops",
     repo: "career-ops-hq/career-ops",
     repoUrl: "https://github.com/career-ops-hq/career-ops",
+    siteUrl: "https://career-ops.org/",
+    logo: "/logos/career-ops.svg",
     date: "Nov 2026",
     stack: ["Node.js", "Playwright", "Automated Testing"],
     highlight: "Incremental Scan Persistence & Sweep-Floor Isolation",
