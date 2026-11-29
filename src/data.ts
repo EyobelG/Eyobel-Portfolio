@@ -914,6 +914,30 @@ export const CERTIFICATIONS: Certification[] = [
 
 export const OPEN_SOURCE_DATA: import("./types").OpenSourceContribution[] = [
   {
+    id: "career-ops-ideas-mode",
+    project: "career-ops",
+    repo: "career-ops-hq/career-ops",
+    repoUrl: "https://github.com/career-ops-hq/career-ops",
+    siteUrl: "https://career-ops.org/",
+    logo: "/logos/career-ops.svg",
+    date: "Nov 2026",
+    stack: ["Node.js", "Automated Testing"],
+    highlight: "New Mode: Project & Certification Ideas From a JD's Skill Gaps",
+    summary:
+      "Added an /career-ops ideas mode: runs the existing zero-LLM skill-gap extractor against a single job description, proposes up to 5 scored project ideas tied to named gaps, and suggests 3-5 verified-link certifications/courses (free and paid) -- all proposals only, writing nothing to the user's CV or profile files.",
+    details: [
+      "Wired into the shared mode router and mirrored byte-identical across five directory-plugin copies, with regression tests covering the router wiring and mode contract."
+    ],
+    prs: [
+      {
+        number: "#7929",
+        title: "feat(ideas): project ideas from a JD's skill gaps",
+        url: "https://github.com/career-ops-hq/career-ops/pull/7929",
+        mergedDate: "Nov 29, 2026"
+      }
+    ]
+  },
+  {
     id: "career-ops-certifications",
     project: "career-ops",
     repo: "career-ops-hq/career-ops",
