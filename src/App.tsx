@@ -473,7 +473,7 @@ export default function App() {
                   In the summer of 2021, I was selected to join the prestigious <strong>SMALL REU</strong> at Williams College, where I worked with Prof. Ralph Morrison to co-author <strong>four research papers</strong> on divisor theory, circulant graphs, and higher graph gonality, published in journals such as the <i>Australasian Journal of Combinatorics</i>.
                 </p>
                 <p>
-                  I am currently seeking <strong>Software Engineering, Product Management, or Quantitative Research intern and co-op roles for Summer 2027</strong>. I possess full employment authorization (EAD via TPS Ethiopia) and am fully prepared to relocate anywhere in the United States.
+                  I am currently seeking <strong>Software Engineering, AI Engineering, or Quantitative Research intern and co-op roles for Summer 2027</strong>, and am fully prepared to relocate anywhere in the United States.
                 </p>
               </div>
 

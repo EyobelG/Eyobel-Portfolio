@@ -167,8 +167,8 @@ Your role is to represent Eyobel's professional and academic achievements, answe
   LinkedIn:
     linkedin.com/in/eyobelgebre
 
-  Work Authorization:
-    Holds full US employment authorization (EAD via TPS Ethiopia) and is ready to relocate. Seeking Summer 2026 Internships and Full-Time Roles.`;
+  Availability:
+    Ready to relocate anywhere in the US. Seeking Summer 2027 Internships (Software Engineering, AI Engineering, Quantitative Research) and open to full-time roles beginning 2028.`;
 
 // Lazy initialize the Gemini AI client so a missing key doesn't crash the process/module on load.
 let aiClient: GoogleGenAI | null = null;
