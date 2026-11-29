@@ -914,6 +914,30 @@ export const CERTIFICATIONS: Certification[] = [
 
 export const OPEN_SOURCE_DATA: import("./types").OpenSourceContribution[] = [
   {
+    id: "career-ops-certifications",
+    project: "career-ops",
+    repo: "career-ops-hq/career-ops",
+    repoUrl: "https://github.com/career-ops-hq/career-ops",
+    siteUrl: "https://career-ops.org/",
+    logo: "/logos/career-ops.svg",
+    date: "Nov 2026",
+    stack: ["Node.js", "Automated Testing"],
+    highlight: "Dedicated Certifications Section for CV Generation",
+    summary:
+      "Mapped certification/credential links (Credly, Coursera, cloud-provider) in the /career-ops add mode to a dedicated ## Certifications CV section, created automatically when absent, instead of folding them into Education.",
+    details: [
+      "Added regression tests covering section mapping, automatic section creation, and duplicate detection on rerun."
+    ],
+    prs: [
+      {
+        number: "#7957",
+        title: "feat(add): map certifications to dedicated Certifications section",
+        url: "https://github.com/career-ops-hq/career-ops/pull/7957",
+        mergedDate: "Nov 29, 2026"
+      }
+    ]
+  },
+  {
     id: "career-ops",
     project: "career-ops",
     repo: "career-ops-hq/career-ops",
