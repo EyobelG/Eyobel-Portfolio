@@ -199,6 +199,26 @@ export const PROJECTS_DATA: Project[] = [
     impact: "Achieved 0.957 test AUROC, 0.904 balanced accuracy, and 0.948 F1 while guarding against age-skewed performance."
   },
   {
+    id: "proj-paperwork-navigator",
+    title: "Paperwork Navigator",
+    category: "Web Apps",
+    tags: ["Firebase AI Logic", "Hybrid Inference", "RAG", "Multi-Platform"],
+    description: "Built for Google and Firebase's #BuildHybridAI 2026 hackathon - a web and iOS app that decodes high-stakes official documents (medical bills, immigration notices, eviction letters, IRS notices, and 7 other document types) into plain English using Firebase AI Logic's hybrid inference.",
+    details: [
+      "Runs Gemini Nano on-device first (PREFER_ON_DEVICE) for instant, private triage - nothing leaves the browser for this step - with automatic cloud fallback when Nano isn't enabled, and the same hybrid split on iOS via Apple Foundation Models falling back to Firebase AI Logic.",
+      "Grounds every result in a from-scratch, 100% on-device BM25/TF-IDF retrieval engine over 12 government-sourced corpora (CMS, USCIS, FDCPA/CFPB, IRS, DOL, HHS, Title IV CFR and more), each fact cited to its primary source, so outputs reference real law instead of hallucinating specifics.",
+      "Adds a self-critique pass on drafted response letters: a second, independent model call re-examines the already-produced draft against the retrieved reference facts and flags any claim not directly supported, before the user ever sees it.",
+      "Ships real product-safety details, not just a demo: an OCR/transcription correction-review step before anything is decoded, on-device PII scrubbing before any cloud call or Firestore write, confidence-flagged red flags (so an uncertain inference reads differently from a directly-stated fact), and a cross-document comparison feature that diffs two saved history entries for discrepancies.",
+      "Opt-in cloud drafting (ONLY_IN_CLOUD) only runs when the user explicitly asks for a formal letter - gated by Firebase Remote Config - keeping the privacy-sensitive default path entirely on-device.",
+      "Multi-platform by design (Web/Chrome + iOS), which the hackathon's own rules give strong consideration for in Grand Prize judging, since that's where a single hybrid SDK actually demonstrates its value."
+    ],
+    tech: ["Firebase AI Logic", "Gemini Nano", "Apple Foundation Models", "Vite", "Vanilla JS", "SwiftUI", "Firestore", "Firebase Auth", "App Check", "Remote Config", "pdfjs-dist", "PDFKit", "Vision OCR"],
+    github: "https://github.com/EyobelG/paperwork-navigator",
+    liveUrl: "https://paperwork-navigator-hack.web.app",
+    impact: "Decodes the paperwork that carries the highest real-world harm when misread - eviction notices, garnishment, parole/probation, IRS and immigration deadlines - for people who can least afford to get it wrong, while keeping the privacy-sensitive default path entirely on-device.",
+    image: "/projects/paperwork-navigator-logo.png"
+  },
+  {
     id: "proj-quantfolio",
     title: "QuantFolio: Portfolio Analytics Platform",
     category: "Web Apps",
