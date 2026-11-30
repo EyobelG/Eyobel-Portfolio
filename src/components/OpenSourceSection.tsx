@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { OPEN_SOURCE_DATA } from "../data";
-import { GitMerge, GitPullRequest, ExternalLink, CheckCircle2 } from "lucide-react";
+import { GitMerge, GitPullRequest, ExternalLink, CheckCircle2, SearchCode } from "lucide-react";
 import { motion } from "motion/react";
 
 export default function OpenSourceSection() {
@@ -20,7 +20,7 @@ export default function OpenSourceSection() {
       {/* Header + Stats Bar */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <p className="text-sm text-charcoal-light max-w-2xl leading-relaxed">
-          Merged upstream pull requests across production developer tools, Apache Spark/Arrow native execution, and language documentation.
+          Merged upstream pull requests and triaged issues across production developer tools, Apache Spark/Arrow native execution, and language documentation.
         </p>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -100,10 +100,17 @@ export default function OpenSourceSection() {
                       {item.project}
                       <ExternalLink className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100" />
                     </a>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
-                      <GitMerge className="w-3 h-3" />
-                      Merged · {item.date}
-                    </span>
+                    {item.prs.length > 0 ? (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                        <GitMerge className="w-3 h-3" />
+                        Merged · {item.date}
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-tufts-blue/30 bg-tufts-blue/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-tufts-blue">
+                        <SearchCode className="w-3 h-3" />
+                        Issue Filed · {item.date}
+                      </span>
+                    )}
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-charcoal-light">
@@ -153,6 +160,20 @@ export default function OpenSourceSection() {
                     <ExternalLink className="w-3 h-3 opacity-60" />
                   </a>
                 ))}
+                {item.issues?.map((issue) => (
+                  <a
+                    key={issue.number}
+                    href={issue.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    title={`${issue.title} (${issue.status})`}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-cream-border bg-cream-bg/70 px-3 py-1.5 font-mono text-xs font-medium text-charcoal hover:border-tufts-blue/50 hover:text-tufts-blue transition"
+                  >
+                    <SearchCode className="w-3.5 h-3.5 text-tufts-blue" />
+                    <span>Issue {issue.number}</span>
+                    <ExternalLink className="w-3 h-3 opacity-60" />
+                  </a>
+                ))}
               </div>
             </div>
 
@@ -187,7 +208,9 @@ export default function OpenSourceSection() {
                 ))}
               </div>
               <span className="font-mono text-[11px] text-charcoal-light">
-                {item.prs.map((p) => p.mergedDate).join(" · ")}
+                {item.prs.length > 0
+                  ? item.prs.map((p) => p.mergedDate).join(" · ")
+                  : item.issues?.map((i) => i.status).join(" · ")}
               </span>
             </div>
           </motion.article>

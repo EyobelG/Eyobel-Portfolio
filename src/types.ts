@@ -95,6 +95,14 @@ export interface OpenSourcePR {
   mergedDate: string;
 }
 
+export interface OpenSourceIssue {
+  number: string;
+  title: string;
+  url: string;
+  status: string;
+  fixedByUrl?: string;
+}
+
 export interface OpenSourceContribution {
   id: string;
   project: string;
@@ -108,5 +116,6 @@ export interface OpenSourceContribution {
   summary: string;
   details: string[];
   prs: OpenSourcePR[];
+  issues?: OpenSourceIssue[];
 }
 

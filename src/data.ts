@@ -1007,6 +1007,31 @@ export const OPEN_SOURCE_DATA: import("./types").OpenSourceContribution[] = [
     ]
   },
   {
+    id: "mcp-servers-memory-perf",
+    project: "Model Context Protocol servers",
+    repo: "modelcontextprotocol/servers",
+    repoUrl: "https://github.com/modelcontextprotocol/servers",
+    date: "Nov 2026",
+    stack: ["Node.js", "Algorithms"],
+    highlight: "O(N·M + M²) Write-Path Scans Identified, ~79x Fix Merged",
+    summary:
+      "Filed and triaged a performance issue on the official memory MCP server: identified six KnowledgeGraphManager write methods doing linear/quadratic scans instead of Set/Map lookups, with line-level citations and a benchmark proving the fix.",
+    details: [
+      "Benchmarked createEntities, createRelations, addObservations, deleteEntities, deleteObservations, and deleteRelations on a 10,000-relation graph with a 2,000-relation batch: 329.71ms vs. 4.17ms (~79x) for a Set-indexed rewrite.",
+      "Issue closed as completed and merged into milestone v2.7.0 via PR #5724 (fix authored and merged by the repo maintainer)."
+    ],
+    prs: [],
+    issues: [
+      {
+        number: "#5693",
+        title: "memory: replace O(N*M + M^2) linear scans in KnowledgeGraphManager write tools with Set/Map lookups",
+        url: "https://github.com/modelcontextprotocol/servers/issues/5693",
+        status: "Closed · Completed",
+        fixedByUrl: "https://github.com/modelcontextprotocol/servers/pull/5724"
+      }
+    ]
+  },
+  {
     id: "datafusion-comet",
     project: "Apache DataFusion Comet",
     repo: "apache/datafusion-comet",
