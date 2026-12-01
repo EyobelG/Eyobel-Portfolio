@@ -220,9 +220,80 @@ function AgenticRagDiagram() {
   );
 }
 
+function PaperworkNavigatorDiagram() {
+  return (
+    <Diagram
+      viewBox="0 0 760 320"
+      label="On-device OCR and PDF parsing feed a local Okapi BM25 RAG retriever across 12 regulatory corpora and on-device inference via Gemini Nano on Web or Apple Foundation Models on iOS; a local PII scrubber redacts sensitive identifiers before sanitized prompts reach Gemini 3.5 Flash Lite or Cloud Firestore."
+      caption={
+        <>
+          <b className="text-charcoal font-semibold">Paperwork Navigator.</b> The privacy boundary sits on the client:
+          raw documents and PII never leave the device; cloud models (<b className="text-charcoal font-semibold">Gemini
+          3.5 Flash Lite</b>) and Firestore history only see redacted context after local{" "}
+          <b className="text-charcoal font-semibold">Gemini Nano</b> /{" "}
+          <b className="text-charcoal font-semibold">Apple Foundation Models</b> triage and 12-corpus Okapi BM25 RAG.
+        </>
+      }
+    >
+      {arrow}
+      {/* On-Device Privacy Boundary */}
+      <rect x="16" y="14" width="448" height="292" rx="10" className="text-tufts-blue" fill="currentColor" fillOpacity={0.08} stroke="currentColor" strokeWidth="1.6" />
+      <text x="32" y="34" fontSize="9.5" fontWeight={700} letterSpacing="0.06em" className="text-tufts-blue" fill="currentColor">ON-DEVICE PRIVACY BOUNDARY (Web + iOS)</text>
+
+      <rect x="32" y="50" width="188" height="48" rx="8" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text x="126" y="71" textAnchor="middle" fontSize="11" fontWeight={600} fill="currentColor">Document / Photo / PDF</text>
+      <text x="126" y="87" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity={0.65}>Vision OCR · PDFKit · pdfjs-dist</text>
+
+      <line x1="126" y1="98" x2="126" y2="122" stroke="currentColor" strokeWidth="1.5" markerEnd="url(#arch-arrow)" />
+
+      <rect x="32" y="124" width="188" height="50" rx="8" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text x="126" y="145" textAnchor="middle" fontSize="11" fontWeight={600} fill="currentColor">Local Okapi BM25 RAG</text>
+      <text x="126" y="162" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity={0.65}>12 regulatory corpora</text>
+
+      <line x1="220" y1="74" x2="246" y2="74" stroke="currentColor" strokeWidth="1.5" markerEnd="url(#arch-arrow)" />
+      <line x1="220" y1="149" x2="246" y2="149" stroke="currentColor" strokeWidth="1.5" markerEnd="url(#arch-arrow)" />
+
+      <rect x="248" y="50" width="200" height="124" rx="8" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text x="348" y="73" textAnchor="middle" fontSize="11.5" fontWeight={700} fill="currentColor">On-Device Triage</text>
+      <text x="348" y="96" textAnchor="middle" fontSize="10" fill="currentColor" opacity={0.8}>Gemini Nano (Web)</text>
+      <text x="348" y="114" textAnchor="middle" fontSize="10" fill="currentColor" opacity={0.8}>Apple @Generable (iOS)</text>
+      <text x="348" y="132" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity={0.65}>10-lang summary + TTS</text>
+      <text x="348" y="156" textAnchor="middle" fontSize="9" fontWeight={600} className="text-tufts-blue" fill="currentColor">PREFER_ON_DEVICE</text>
+
+      <line x1="348" y1="174" x2="348" y2="200" stroke="currentColor" strokeWidth="1.5" markerEnd="url(#arch-arrow)" />
+
+      <rect x="32" y="202" width="416" height="86" rx="8" fill="none" className="text-tufts-blue" stroke="currentColor" strokeWidth="1.5" />
+      <text x="240" y="224" textAnchor="middle" fontSize="11" fontWeight={700} fill="currentColor">Local PII Scrubber (PiiScrubber.swift / Web JS)</text>
+      <text x="240" y="244" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity={0.7}>Masks SSNs, EINs, emails, phones &amp; account/case IDs</text>
+      <text x="240" y="263" textAnchor="middle" fontSize="9.5" className="text-tufts-blue" fill="currentColor">+ iOS OCR ID-region redaction · raw PII never leaves device</text>
+
+      {/* Crossing to Cloud */}
+      <path d="M 448 224 L 492 224 L 492 107 L 534 107" fill="none" className="text-tufts-blue" stroke="currentColor" strokeWidth="1.7" markerEnd="url(#arch-arrow)" />
+      <line x1="448" y1="252" x2="534" y2="252" className="text-tufts-blue" stroke="currentColor" strokeWidth="1.7" markerEnd="url(#arch-arrow)" />
+      <text x="492" y="276" textAnchor="middle" fontSize="9" className="text-tufts-blue" fill="currentColor">sanitized only</text>
+
+      {/* Cloud Zone */}
+      <rect x="520" y="14" width="224" height="292" rx="10" fill="none" stroke="currentColor" strokeDasharray="3 4" strokeWidth="1.2" opacity={0.7} />
+      <text x="536" y="34" fontSize="9.5" letterSpacing="0.06em" fill="currentColor" opacity={0.6}>CLOUD (OPT-IN / FALLBACK)</text>
+
+      <rect x="536" y="54" width="192" height="106" rx="8" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text x="632" y="78" textAnchor="middle" fontSize="11.5" fontWeight={600} fill="currentColor">Gemini 3.5 Flash Lite</text>
+      <text x="632" y="99" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity={0.7}>ONLY_IN_CLOUD letter draft</text>
+      <text x="632" y="117" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity={0.65}>Remote Config gated</text>
+      <text x="632" y="135" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity={0.65}>or local-model fallback</text>
+
+      <rect x="536" y="204" width="192" height="84" rx="8" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text x="632" y="229" textAnchor="middle" fontSize="11.5" fontWeight={600} fill="currentColor">Cloud Firestore</text>
+      <text x="632" y="249" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity={0.7}>Anonymous Auth + App Check</text>
+      <text x="632" y="267" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity={0.65}>scrubbed user history</text>
+    </Diagram>
+  );
+}
+
 export default function ArchitectureDiagrams() {
   return (
     <div className="space-y-10">
+      <PaperworkNavigatorDiagram />
       <AgenticRagDiagram />
       <InboundDiagram />
       <QuantFolioDiagram />

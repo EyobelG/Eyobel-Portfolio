@@ -509,6 +509,16 @@ export default function App() {
                     <span className="text-[10px] text-charcoal-light font-mono block">SYSTEMS ARTIFACTS</span>
                     <span className="text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-200 bg-zinc-200/50 dark:bg-zinc-800/60 border border-zinc-300 dark:border-zinc-700/50 px-2 py-0.5 rounded-lg">32-bit VM (33x Speedup)</span>
                   </div>
+                  <div>
+                    <span className="text-[10px] text-charcoal-light font-mono block">HYBRID AI HACKATHON</span>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection("projects")}
+                      className="text-left text-sm font-mono font-semibold text-williams-purple dark:text-williams-gold hover:underline cursor-pointer"
+                    >
+                      Paperwork Navigator · #BuildHybridAI 2026 (Web + iOS)
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -584,7 +594,7 @@ export default function App() {
               </div>
             </div>
             <p className="text-sm text-charcoal-light max-w-2xl">
-              Four diagrams, each drawing one real decision from a shipped project - not a component-tree inventory.
+              Five diagrams, each drawing one real decision from a shipped project - not a component-tree inventory.
             </p>
             <ArchitectureDiagrams />
           </section>

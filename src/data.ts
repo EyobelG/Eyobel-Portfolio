@@ -170,6 +170,26 @@ export const PUBLICATIONS_DATA: Publication[] = [
 
 export const PROJECTS_DATA: Project[] = [
   {
+    id: "proj-paperwork-navigator",
+    title: "Paperwork Navigator",
+    category: "Web Apps",
+    metricBadge: "HACKATHON BUILD · #BUILDHYBRIDAI 2026",
+    tags: ["Firebase AI Logic", "Hybrid Inference", "Okapi BM25 RAG", "Multi-Platform"],
+    description: "Built for Google & Firebase's #BuildHybridAI 2026. A privacy-first Web and iOS app that decodes high-stakes documents (medical bills, IRS, USCIS, and eviction notices) by routing sensitive OCR and local Okapi BM25 RAG retrieval on-device via Gemini Nano and Apple Foundation Models, using local PII scrubbing before cloud fallback.",
+    details: [
+      "Dual-platform on-device triage (PREFER_ON_DEVICE): Web runs Gemini Nano locally via Firebase AI Logic with client-side PDF parsing (pdfjs-dist); native SwiftUI iOS runs Apple Foundation Models (SystemLanguageModel.default / @Generable streaming) with PDFKit and on-device Vision OCR, falling back to gemini-3.5-flash-lite only when local inference is unavailable.",
+      "Grounds every result in a from-scratch, 100% on-device Okapi BM25 RAG engine indexing 12 government-sourced regulatory corpora (CMS HCPCS, USCIS Policy Manual, FDCPA/CFPB, HUD/Fair Housing, state eviction statutes, IRS, DOL, HHS, Title IV CFR, FLSA) across 11 document types—cutting latency and API cost with zero network calls for retrieval.",
+      "Zero-collection privacy boundary: an on-device PII scrubber (PiiScrubber.swift, Web JS scrubber, and iOS OCR ID-region redaction) masks SSNs, EINs, emails, phones, and account/case IDs locally before any Firestore write or Remote-Config-gated ONLY_IN_CLOUD letter drafting.",
+      "Adds a self-critique verification pass on drafted response letters, an OCR correction-review step before decoding, confidence-flagged red flags, and cross-document diffing across saved history entries.",
+      "Ships 10-language summary and voice translation (AVSpeechSynthesizer on iOS, Web Speech API on Web), 1-click .ics / Google / Outlook deadline export, and live hybrid telemetry protected by Firebase Anonymous Auth and App Check."
+    ],
+    tech: ["Firebase AI Logic", "Gemini Nano", "Apple Foundation Models", "Okapi BM25 RAG", "SwiftUI", "Vision OCR", "PDF.js", "Vite", "Firestore", "Firebase Auth", "App Check", "Remote Config"],
+    github: "https://github.com/EyobelG/paperwork-navigator",
+    liveUrl: "https://paperwork-navigator-hack.web.app",
+    impact: "Keeps raw high-stakes documents, OCR, and 12-corpus Okapi BM25 retrieval strictly on-device—reducing latency and API cost while ensuring cloud models only see PII-scrubbed context.",
+    image: "/projects/paperwork-navigator-logo.png"
+  },
+  {
     id: "proj-cs135",
     title: "Reading-Level Difficulty Classification — Tufts CS 135 (Project A)",
     category: "Machine Learning",
@@ -197,26 +217,6 @@ export const PROJECTS_DATA: Project[] = [
     tech: ["Python", "XGBoost", "Random Forest", "scikit-learn", "Image Processing"],
     metricBadge: "0.957 Test AUROC",
     impact: "Achieved 0.957 test AUROC, 0.904 balanced accuracy, and 0.948 F1 while guarding against age-skewed performance."
-  },
-  {
-    id: "proj-paperwork-navigator",
-    title: "Paperwork Navigator",
-    category: "Web Apps",
-    tags: ["Firebase AI Logic", "Hybrid Inference", "RAG", "Multi-Platform"],
-    description: "Built for Google and Firebase's #BuildHybridAI 2026 hackathon - a web and iOS app that decodes high-stakes official documents (medical bills, immigration notices, eviction letters, IRS notices, and 7 other document types) into plain English using Firebase AI Logic's hybrid inference.",
-    details: [
-      "Runs Gemini Nano on-device first (PREFER_ON_DEVICE) for instant, private triage - nothing leaves the browser for this step - with automatic cloud fallback when Nano isn't enabled, and the same hybrid split on iOS via Apple Foundation Models falling back to Firebase AI Logic.",
-      "Grounds every result in a from-scratch, 100% on-device BM25/TF-IDF retrieval engine over 12 government-sourced corpora (CMS, USCIS, FDCPA/CFPB, IRS, DOL, HHS, Title IV CFR and more), each fact cited to its primary source, so outputs reference real law instead of hallucinating specifics.",
-      "Adds a self-critique pass on drafted response letters: a second, independent model call re-examines the already-produced draft against the retrieved reference facts and flags any claim not directly supported, before the user ever sees it.",
-      "Ships real product-safety details, not just a demo: an OCR/transcription correction-review step before anything is decoded, on-device PII scrubbing before any cloud call or Firestore write, confidence-flagged red flags (so an uncertain inference reads differently from a directly-stated fact), and a cross-document comparison feature that diffs two saved history entries for discrepancies.",
-      "Opt-in cloud drafting (ONLY_IN_CLOUD) only runs when the user explicitly asks for a formal letter - gated by Firebase Remote Config - keeping the privacy-sensitive default path entirely on-device.",
-      "Multi-platform by design (Web/Chrome + iOS), which the hackathon's own rules give strong consideration for in Grand Prize judging, since that's where a single hybrid SDK actually demonstrates its value."
-    ],
-    tech: ["Firebase AI Logic", "Gemini Nano", "Apple Foundation Models", "Vite", "Vanilla JS", "SwiftUI", "Firestore", "Firebase Auth", "App Check", "Remote Config", "pdfjs-dist", "PDFKit", "Vision OCR"],
-    github: "https://github.com/EyobelG/paperwork-navigator",
-    liveUrl: "https://paperwork-navigator-hack.web.app",
-    impact: "Decodes the paperwork that carries the highest real-world harm when misread - eviction notices, garnishment, parole/probation, IRS and immigration deadlines - for people who can least afford to get it wrong, while keeping the privacy-sensitive default path entirely on-device.",
-    image: "/projects/paperwork-navigator-logo.png"
   },
   {
     id: "proj-quantfolio",

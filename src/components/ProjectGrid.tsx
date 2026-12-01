@@ -319,7 +319,10 @@ function BentoProjectCard({
                 <ArrowRight className="w-4 h-4 ml-1 transform group-hover:translate-x-1.5 transition-transform" />
               </div>
               {project.liveUrl && (
-                <span className="font-mono text-[10px] text-charcoal-light/70">Live</span>
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-mono text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  Live
+                </span>
               )}
             </div>
           </div>
@@ -463,9 +466,16 @@ export default function ProjectGrid() {
               {/* Header */}
               <div className="p-6 lg:p-8 border-b border-cream-border bg-cream-card flex items-center justify-between">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-wider text-tufts-blue-light font-bold">
-                    {activeProject.category} / Technical Artifact
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-xs uppercase tracking-wider text-tufts-blue-light font-bold">
+                      {activeProject.category} / Technical Artifact
+                    </span>
+                    {activeProject.metricBadge && (
+                      <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">
+                        {activeProject.metricBadge}
+                      </span>
+                    )}
+                  </div>
                   <h3 className="font-serif text-2xl lg:text-3xl text-charcoal font-bold tracking-tight mt-1">
                     {activeProject.title}
                   </h3>
