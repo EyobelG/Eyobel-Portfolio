@@ -508,6 +508,34 @@ export default function ProjectGrid() {
                   </div>
                 )}
 
+                {activeProject.gallery && activeProject.gallery.length > 0 && (
+                  <div className="space-y-3">
+                    <h5 className="font-mono text-xs uppercase tracking-wider text-charcoal-light font-bold">
+                      iOS Artifact Screenshots
+                    </h5>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {activeProject.gallery.map((item) => (
+                        <figure
+                          key={item.src}
+                          className="rounded-xl overflow-hidden border border-cream-border bg-cream-card/70 p-2.5 shadow-md space-y-2"
+                        >
+                          <img
+                            src={item.src}
+                            alt={item.caption || `${activeProject.title} artifact`}
+                            referrerPolicy="no-referrer"
+                            className="w-full max-h-[460px] object-contain rounded-lg bg-[#0A0A0F]"
+                          />
+                          {item.caption && (
+                            <figcaption className="text-[11px] leading-relaxed text-charcoal-light px-1">
+                              {item.caption}
+                            </figcaption>
+                          )}
+                        </figure>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {/* Description */}
                 <div className="space-y-2">
                   <h5 className="font-mono text-xs uppercase tracking-wider text-charcoal-light font-bold">Scope Summary</h5>

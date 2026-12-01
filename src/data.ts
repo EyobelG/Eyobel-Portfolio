@@ -187,7 +187,17 @@ export const PROJECTS_DATA: Project[] = [
     github: "https://github.com/EyobelG/paperwork-navigator",
     liveUrl: "https://paperwork-navigator-hack.web.app",
     impact: "Keeps raw high-stakes documents, OCR, and 12-corpus Okapi BM25 retrieval strictly on-device—reducing latency and API cost while ensuring cloud models only see PII-scrubbed context.",
-    image: "/projects/paperwork-navigator-logo.png"
+    image: "/projects/paperwork-navigator-logo.png",
+    gallery: [
+      {
+        src: "/projects/paperwork-navigator-ios-garnishment.jpg",
+        caption: "iOS decode of a wage garnishment notice: hybrid telemetry, on-device RAG citations (cfpb-garn-001, dol-garn-001), calendar deadline export, 10-language audio, and local PII redaction toggle."
+      },
+      {
+        src: "/projects/paperwork-navigator-ios-snap.jpg",
+        caption: "iOS decode of a SNAP/benefits notice: urgent triage, grounded CFR citations (cfr-snap-001..003), deadline extraction, and full plain-English breakdown."
+      }
+    ]
   },
   {
     id: "proj-cs135",

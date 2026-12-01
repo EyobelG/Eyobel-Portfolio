@@ -13,6 +13,7 @@ export interface Project {
   metricBadge?: string;
   coursework?: boolean;
   image?: string;
+  gallery?: { src: string; caption?: string }[];
 }
 
 export interface Publication {
