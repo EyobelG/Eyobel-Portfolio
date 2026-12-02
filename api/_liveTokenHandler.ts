@@ -26,7 +26,7 @@ export async function handleLiveTokenRequest(): Promise<LiveTokenResult> {
             responseModalities: [Modality.AUDIO],
             speechConfig: {
               voiceConfig: {
-                prebuiltVoiceConfig: { voiceName: "Puck" },
+                prebuiltVoiceConfig: { voiceName: "Charon" },
               },
             },
             systemInstruction: VOICE_SYSTEM_INSTRUCTION,

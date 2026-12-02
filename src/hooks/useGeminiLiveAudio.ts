@@ -249,7 +249,7 @@ export function useGeminiLiveAudio({ onTranscript, onError }: UseGeminiLiveAudio
           responseModalities: [Modality.AUDIO],
           speechConfig: {
             voiceConfig: {
-              prebuiltVoiceConfig: { voiceName: "Puck" },
+              prebuiltVoiceConfig: { voiceName: "Charon" },
             },
           },
         },
