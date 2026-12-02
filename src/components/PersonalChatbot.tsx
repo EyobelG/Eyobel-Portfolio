@@ -14,8 +14,13 @@ import {
   SendHorizontal,
   Maximize2,
   Minimize2,
-  Minus
+  Minus,
+  Mic,
+  MicOff,
+  PhoneOff,
+  AudioLines
 } from "lucide-react";
+import { useGeminiLiveAudio } from "../hooks/useGeminiLiveAudio";
 
 interface Message {
   id: string;
@@ -62,6 +67,27 @@ export default function PersonalChatbot() {
   const [contactSubmitted, setContactSubmitted] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const handleVoiceTranscript = React.useCallback((role: "user" | "assistant", text: string) => {
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: `msg-voice-${role}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        role,
+        content: text,
+        timestamp: new Date(),
+      },
+    ]);
+  }, []);
+
+  const handleVoiceError = React.useCallback((msg: string) => {
+    setError(msg);
+  }, []);
+
+  const liveVoice = useGeminiLiveAudio({
+    onTranscript: handleVoiceTranscript,
+    onError: handleVoiceError,
+  });
 
   // Auto scroll to bottom of messages
   useEffect(() => {
@@ -194,10 +220,47 @@ export default function PersonalChatbot() {
                     Eyobel's Portfolio Assistant
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   </h4>
-                  <p className="text-[10px] text-zinc-400 font-mono tracking-wider">Powered by Gemini AI • Active</p>
+                  <p className="text-[10px] text-zinc-400 font-mono tracking-wider">
+                    {liveVoice.status !== "idle"
+                      ? `Gemini Live Audio • ${
+                          liveVoice.status === "connecting"
+                            ? "Connecting..."
+                            : liveVoice.status === "speaking"
+                            ? "Speaking"
+                            : liveVoice.isMuted
+                            ? "Muted"
+                            : "Listening"
+                        }`
+                      : "Powered by Gemini AI • Text & Live Voice"}
+                  </p>
                 </div>
               </div>
               <div className="flex items-center space-x-1.5">
+                {/* Live Voice Toggle Button */}
+                <button
+                  type="button"
+                  id="btn-toggle-live-voice-header"
+                  onClick={() => {
+                    setError(null);
+                    if (liveVoice.status === "idle") {
+                      liveVoice.start();
+                    } else {
+                      liveVoice.stop();
+                    }
+                  }}
+                  className={`p-1.5 rounded-lg transition-all flex items-center gap-1 text-[10px] font-mono ${
+                    liveVoice.status !== "idle"
+                      ? "bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 border border-emerald-400/30"
+                      : "hover:bg-white/10 text-zinc-400 hover:text-white"
+                  }`}
+                  title={liveVoice.status !== "idle" ? "End live voice session" : "Start Gemini Live voice chat"}
+                >
+                  {liveVoice.status !== "idle" ? (
+                    <PhoneOff className="w-4 h-4" />
+                  ) : (
+                    <Mic className="w-4 h-4" />
+                  )}
+                </button>
                 {/* Enlarge/Restore Button */}
                 <button
                   type="button"
@@ -224,6 +287,56 @@ export default function PersonalChatbot() {
                 </button>
               </div>
             </div>
+
+            {/* Live Audio Bar */}
+            <AnimatePresence>
+              {liveVoice.status !== "idle" && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  className="px-4 py-2.5 bg-emerald-950/90 text-emerald-100 border-b border-emerald-800/60 flex items-center justify-between gap-2 shrink-0 overflow-hidden"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <AudioLines
+                      className={`w-4 h-4 text-emerald-400 shrink-0 ${
+                        liveVoice.status === "speaking" || (liveVoice.status === "listening" && !liveVoice.isMuted)
+                          ? "animate-pulse"
+                          : ""
+                      }`}
+                    />
+                    <span className="text-[11px] font-mono truncate">
+                      {liveVoice.status === "connecting" && "Connecting to Gemini Live..."}
+                      {liveVoice.status === "listening" && (liveVoice.isMuted ? "Mic muted" : "Listening — speak anytime")}
+                      {liveVoice.status === "speaking" && "Assistant speaking (speak to interrupt)"}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      id="btn-voice-mute"
+                      onClick={liveVoice.toggleMute}
+                      disabled={liveVoice.status === "connecting"}
+                      className="px-2 py-1 rounded-md bg-white/10 hover:bg-white/20 text-[10px] font-mono flex items-center gap-1 transition-all cursor-pointer disabled:opacity-50"
+                      title={liveVoice.isMuted ? "Unmute microphone" : "Mute microphone"}
+                    >
+                      {liveVoice.isMuted ? <MicOff className="w-3 h-3" /> : <Mic className="w-3 h-3" />}
+                      <span>{liveVoice.isMuted ? "Unmute" : "Mute"}</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-voice-end"
+                      onClick={liveVoice.stop}
+                      className="px-2 py-1 rounded-md bg-rose-500/80 hover:bg-rose-500 text-white text-[10px] font-mono flex items-center gap-1 transition-all cursor-pointer"
+                      title="End voice call"
+                    >
+                      <PhoneOff className="w-3 h-3" />
+                      <span>End</span>
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Messages Scroll Area */}
             <div className="flex-1 overflow-y-auto p-4 bg-zinc-50/50 dark:bg-zinc-950/30 space-y-4">
@@ -308,6 +421,26 @@ export default function PersonalChatbot() {
                   title="Share your contact info"
                 >
                   <Paperclip className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  id="btn-chatbot-voice"
+                  onClick={() => {
+                    setError(null);
+                    if (liveVoice.status === "idle") {
+                      liveVoice.start();
+                    } else {
+                      liveVoice.stop();
+                    }
+                  }}
+                  className={`p-2 rounded-xl transition-all border cursor-pointer shrink-0 ${
+                    liveVoice.status !== "idle"
+                      ? "bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-500 shadow-sm"
+                      : "bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700"
+                  }`}
+                  title={liveVoice.status !== "idle" ? "Stop Gemini Live voice" : "Talk with Gemini Live audio"}
+                >
+                  {liveVoice.status !== "idle" ? <PhoneOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
                 </button>
                 <div className="flex-1 relative">
                   <input

@@ -4,6 +4,7 @@ import { fileURLToPath } from "url";
 import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
 import { handleChatRequest } from "./api/_chatHandler.js";
+import { handleLiveTokenRequest } from "./api/_liveTokenHandler.js";
 
 dotenv.config();
 
@@ -20,6 +21,12 @@ async function startServer() {
   app.post("/api/chat", async (req, res) => {
     const { messages } = req.body ?? {};
     const result = await handleChatRequest(messages);
+    res.status(result.status).json(result.body);
+  });
+
+  // API Route - Gemini Live Ephemeral Token Endpoint
+  app.post("/api/live-token", async (_req, res) => {
+    const result = await handleLiveTokenRequest();
     res.status(result.status).json(result.body);
   });
 
