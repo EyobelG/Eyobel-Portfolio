@@ -46,31 +46,6 @@ function SnakeTextLoop({
   );
 }
 
-function LionOfJudahMark({ className = "" }: { className?: string }) {
-  // Original stylized silhouette referencing the Lion of Judah monument
-  // near Piassa — not a trace of any copyrighted photograph.
-  return (
-    <svg
-      viewBox="0 0 160 200"
-      className={className}
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="Stylized Lion of Judah monument"
-    >
-      <rect x="28" y="168" width="104" height="20" rx="2" className="fill-current opacity-70" />
-      <rect x="42" y="150" width="76" height="18" rx="2" className="fill-current opacity-55" />
-      <path
-        d="M58 146c-7-9-6-21 2-27-8-5-12-16-6-26 5-8 15-10 22-5 1-9 10-16 20-14 9 2 14 11 12 19 7 2 12 9 10 17-2 7-9 12-16 12 4 9 1 19-8 24-9 5-20 3-27-4-3 3-7 4-9 4z"
-        className="fill-current opacity-90"
-      />
-      <line x1="118" y1="56" x2="118" y2="146" className="stroke-current" strokeWidth="3" />
-      <line x1="107" y1="68" x2="129" y2="68" className="stroke-current" strokeWidth="3" />
-      <line x1="118" y1="56" x2="118" y2="80" className="stroke-current" strokeWidth="3" />
-    </svg>
-  );
-}
-
 export default function OriginSection() {
   return (
     <div className="relative">
@@ -88,9 +63,6 @@ export default function OriginSection() {
           <p className="font-serif text-lg text-charcoal" lang="am">
             አዲስ አበባ — የትውልድ ከተማዬ።
           </p>
-          <div className="pt-2">
-            <LionOfJudahMark className="w-14 h-[4.5rem] text-tufts-blue-light" />
-          </div>
         </div>
 
         <div className="md:col-span-5">
