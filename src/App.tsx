@@ -38,6 +38,7 @@ import PublicationsSection from "./components/PublicationsSection";
 import ExperienceTimeline from "./components/ExperienceTimeline";
 import SkillsGrid from "./components/SkillsGrid";
 import InteractivePortrait from "./components/InteractivePortrait";
+import OriginSection from "./components/OriginSection";
 import FlowFieldBackground from "./components/FlowFieldBackground";
 import AccentPicker from "./components/AccentPicker";
 
@@ -79,6 +80,7 @@ export default function App() {
 
   const sections = [
     { id: "about", label: "Prologue", icon: User },
+    { id: "origin", label: "Addis Ababa Origin", icon: MapPin },
     { id: "mathlab", label: "Math Lab (Chip-Firing)", icon: Network },
     { id: "publications", label: "Publications", icon: BookOpen },
     { id: "projects", label: "CS Artifacts", icon: Cpu },
@@ -522,6 +524,22 @@ export default function App() {
                 </div>
               </div>
             </div>
+          </section>
+
+          {/* SECTION 1B: ADDIS ABABA ORIGIN */}
+          <section id="origin" className="scroll-mt-24 border-t border-cream-border/60 pt-16 space-y-6">
+            <div className="flex items-center space-x-4 mb-2">
+              <div className="w-10 h-10 rounded-xl bg-zinc-500/5 border border-zinc-500/10 flex items-center justify-center text-zinc-500 dark:text-zinc-400">
+                <MapPin className="w-5 h-5 text-zinc-400" />
+              </div>
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-tufts-blue-light font-bold"><ScrambleText text="Section 01B" revealEvery={1} /></span>
+                <h3 className="font-serif text-2xl lg:text-3xl font-semibold text-charcoal tracking-tight leading-tight">
+                  <BlurWords text="Addis Ababa, Ethiopia" />
+                </h3>
+              </div>
+            </div>
+            <OriginSection />
           </section>
 
           {/* SECTION 2: INTERACTIVE MATH LAB */}
