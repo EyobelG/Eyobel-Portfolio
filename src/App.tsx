@@ -24,7 +24,8 @@ import {
   Sun,
   Moon,
   Camera,
-  GitPullRequest
+  GitPullRequest,
+  Plane
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -38,7 +39,7 @@ import PublicationsSection from "./components/PublicationsSection";
 import ExperienceTimeline from "./components/ExperienceTimeline";
 import SkillsGrid from "./components/SkillsGrid";
 import InteractivePortrait from "./components/InteractivePortrait";
-import OriginSection from "./components/OriginSection";
+import OriginSection, { FlightRoute } from "./components/OriginSection";
 import FlowFieldBackground from "./components/FlowFieldBackground";
 import AccentPicker from "./components/AccentPicker";
 
@@ -80,7 +81,7 @@ export default function App() {
 
   const sections = [
     { id: "about", label: "Prologue", icon: User },
-    { id: "origin", label: "Addis Ababa Origin", icon: MapPin },
+    { id: "origin", label: "Ethiopia -> Medford", icon: Plane },
     { id: "mathlab", label: "Math Lab (Chip-Firing)", icon: Network },
     { id: "publications", label: "Publications", icon: BookOpen },
     { id: "projects", label: "CS Artifacts", icon: Cpu },
@@ -526,16 +527,18 @@ export default function App() {
             </div>
           </section>
 
-          {/* SECTION 1B: ADDIS ABABA ORIGIN */}
+          {/* SECTION 1B: ADDIS ABABA TO MEDFORD */}
           <section id="origin" className="scroll-mt-24 border-t border-cream-border/60 pt-16 space-y-6">
             <div className="flex items-center space-x-4 mb-2">
-              <div className="w-10 h-10 rounded-xl bg-zinc-500/5 border border-zinc-500/10 flex items-center justify-center text-zinc-500 dark:text-zinc-400">
-                <MapPin className="w-5 h-5 text-zinc-400" />
+              <div className="w-10 h-10 rounded-xl bg-zinc-500/5 border border-zinc-500/10 flex items-center justify-center text-tufts-blue-light">
+                <Plane className="w-5 h-5" />
               </div>
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-wider text-tufts-blue-light font-bold"><ScrambleText text="Section 01B" revealEvery={1} /></span>
-                <h3 className="font-serif text-2xl lg:text-3xl font-semibold text-charcoal tracking-tight leading-tight">
+                <h3 className="font-serif text-2xl lg:text-3xl font-semibold text-charcoal tracking-tight leading-tight flex flex-wrap items-center gap-y-1">
                   <BlurWords text="Addis Ababa, Ethiopia" />
+                  <FlightRoute />
+                  <BlurWords text="Medford, MA" />
                 </h3>
               </div>
             </div>

@@ -3,7 +3,7 @@ import * as THREE from "three";
 import NET from "vanta/dist/vanta.net.min";
 import { useThemeColors } from "./three/useThemeColors";
 
-/** Animated node-network backdrop for one section only — kept subtle, low opacity. */
+/** Animated node-network backdrop for one section only, kept subtle at low opacity. */
 export default function VantaBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
   const effectRef = useRef<{ destroy: () => void } | null>(null);

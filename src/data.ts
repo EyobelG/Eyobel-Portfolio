@@ -178,7 +178,7 @@ export const PROJECTS_DATA: Project[] = [
     description: "Built for Google & Firebase's #BuildHybridAI 2026. A privacy-first Web and iOS app that decodes high-stakes documents (medical bills, IRS, USCIS, and eviction notices) by routing sensitive OCR and local Okapi BM25 RAG retrieval on-device via Gemini Nano and Apple Foundation Models, using local PII scrubbing before cloud fallback.",
     details: [
       "Dual-platform on-device triage (PREFER_ON_DEVICE): Web runs Gemini Nano locally via Firebase AI Logic with client-side PDF parsing (pdfjs-dist); native SwiftUI iOS runs Apple Foundation Models (SystemLanguageModel.default / @Generable streaming) with PDFKit and on-device Vision OCR, falling back to gemini-3.5-flash-lite only when local inference is unavailable.",
-      "Grounds every result in a from-scratch, 100% on-device Okapi BM25 RAG engine indexing 12 government-sourced regulatory corpora (CMS HCPCS, USCIS Policy Manual, FDCPA/CFPB, HUD/Fair Housing, state eviction statutes, IRS, DOL, HHS, Title IV CFR, FLSA) across 11 document types—cutting latency and API cost with zero network calls for retrieval.",
+      "Grounds every result in a from-scratch, 100% on-device Okapi BM25 RAG engine indexing 12 government-sourced regulatory corpora (CMS HCPCS, USCIS Policy Manual, FDCPA/CFPB, HUD/Fair Housing, state eviction statutes, IRS, DOL, HHS, Title IV CFR, FLSA) across 11 document types, cutting latency and API cost with zero network calls for retrieval.",
       "Zero-collection privacy boundary: an on-device PII scrubber (PiiScrubber.swift, Web JS scrubber, and iOS OCR ID-region redaction) masks SSNs, EINs, emails, phones, and account/case IDs locally before any Firestore write or Remote-Config-gated ONLY_IN_CLOUD letter drafting.",
       "Adds a self-critique verification pass on drafted response letters, an OCR correction-review step before decoding, confidence-flagged red flags, and cross-document diffing across saved history entries.",
       "Ships 10-language summary and voice translation (AVSpeechSynthesizer on iOS, Web Speech API on Web), 1-click .ics / Google / Outlook deadline export, and live hybrid telemetry protected by Firebase Anonymous Auth and App Check."
@@ -186,7 +186,7 @@ export const PROJECTS_DATA: Project[] = [
     tech: ["Firebase AI Logic", "Gemini Nano", "Apple Foundation Models", "Okapi BM25 RAG", "SwiftUI", "Vision OCR", "PDF.js", "Vite", "Firestore", "Firebase Auth", "App Check", "Remote Config"],
     github: "https://github.com/EyobelG/paperwork-navigator",
     liveUrl: "https://paperwork-navigator-hack.web.app",
-    impact: "Keeps raw high-stakes documents, OCR, and 12-corpus Okapi BM25 retrieval strictly on-device—reducing latency and API cost while ensuring cloud models only see PII-scrubbed context.",
+    impact: "Keeps raw high-stakes documents, OCR, and 12-corpus Okapi BM25 retrieval strictly on-device, reducing latency and API cost while ensuring cloud models only see PII-scrubbed context.",
     image: "/projects/paperwork-navigator-logo.png",
     gallery: [
       {
@@ -201,7 +201,7 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: "proj-cs135",
-    title: "Reading-Level Difficulty Classification — Tufts CS 135 (Project A)",
+    title: "Reading-Level Difficulty Classification | Tufts CS 135 (Project A)",
     category: "Machine Learning",
     tags: ["Machine Learning", "NLP", "Python", "Transformers", "DeBERTa", "PyTorch"],
     description: "Built an advanced text-classification machine learning pipeline to assess reading difficulty (lower-level vs. upper-level) across thousands of Project Gutenberg passages.",
@@ -216,7 +216,7 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: "proj-cs135-b",
-    title: "Skin Lesion Malignancy Classification — Tufts CS 135 (Project B)",
+    title: "Skin Lesion Malignancy Classification | Tufts CS 135 (Project B)",
     category: "Machine Learning",
     tags: ["Machine Learning", "Computer Vision", "XGBoost", "Random Forest"],
     description: "Built a binary classifier (malignant vs. benign skin lesion) over the PAD-UFES-20 clinical and dermoscopic image dataset (1,515 patients, 256×256 RGB images plus 8 clinical features).",

@@ -1,7 +1,7 @@
 import React from "react";
 import { useReducedMotion } from "motion/react";
 
-// Piassa, Addis Ababa — near the historic Lion of Judah monument.
+// Piassa, Addis Ababa (near the historic Lion of Judah monument).
 const OSM_BBOX = "38.738,9.028,38.768,9.048";
 const OSM_MARKER_LAT = 9.0358;
 const OSM_MARKER_LON = 38.7526;
@@ -46,6 +46,72 @@ function SnakeTextLoop({
   );
 }
 
+export function FlightRoute() {
+  const reduced = useReducedMotion();
+  const pathId = React.useId();
+
+  return (
+    <span
+      className="inline-flex items-center align-middle mx-2 select-none"
+      aria-label="flying to"
+    >
+      <svg
+        width="96"
+        height="28"
+        viewBox="0 0 96 28"
+        className="overflow-visible text-tufts-blue-light"
+        aria-hidden="true"
+      >
+        <circle cx="4" cy="20" r="2.5" fill="currentColor" opacity="0.65" />
+        <circle cx="92" cy="20" r="2.5" fill="currentColor" opacity="0.95" />
+        {!reduced && (
+          <circle cx="92" cy="20" r="2.5" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <animate attributeName="r" values="2.5;8;2.5" dur="3.4s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.7;0;0.7" dur="3.4s" repeatCount="indefinite" />
+          </circle>
+        )}
+        <path
+          id={pathId}
+          d="M 4,20 Q 48,0 92,20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeDasharray="4 4"
+          strokeOpacity="0.55"
+        >
+          {!reduced && (
+            <animate
+              attributeName="stroke-dashoffset"
+              from="16"
+              to="0"
+              dur="1.2s"
+              repeatCount="indefinite"
+            />
+          )}
+        </path>
+        {reduced ? (
+          <g transform="translate(48, 10)">
+            <path
+              d="M-6,-1 L-2,-1 L2,-6 L4,-6 L1,-1 L6,-1 L8,-3 L9,-3 L8,0 L9,3 L8,3 L6,1 L1,1 L4,6 L2,6 L-2,1 L-6,1 Z"
+              fill="currentColor"
+            />
+          </g>
+        ) : (
+          <g>
+            <path
+              d="M-6,-1 L-2,-1 L2,-6 L4,-6 L1,-1 L6,-1 L8,-3 L9,-3 L8,0 L9,3 L8,3 L6,1 L1,1 L4,6 L2,6 L-2,1 L-6,1 Z"
+              fill="currentColor"
+            />
+            <animateMotion dur="3.4s" repeatCount="indefinite" rotate="auto">
+              <mpath href={`#${pathId}`} />
+            </animateMotion>
+          </g>
+        )}
+      </svg>
+    </span>
+  );
+}
+
 export default function OriginSection() {
   return (
     <div className="relative">
@@ -54,14 +120,15 @@ export default function OriginSection() {
       <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div className="md:col-span-7 space-y-4 text-sm text-charcoal-light leading-relaxed">
           <p>
-            I was born and raised in <strong>Addis Ababa, Ethiopia</strong> — a
+            I was born and raised in <strong>Addis Ababa, Ethiopia</strong>, a
             city built across seven hills nearly 2,400 meters above sea level,
-            and the diplomatic capital of Africa. Growing up there shaped how I
-            approach problems: patient, resourceful, and comfortable building
-            things from first principles.
+            and the diplomatic capital of Africa, before moving to the U.S. and
+            settling in <strong>Medford, MA</strong>. Growing up in Addis shaped
+            how I approach problems: patient, resourceful, and comfortable
+            building things from first principles.
           </p>
           <p className="font-serif text-lg text-charcoal" lang="am">
-            አዲስ አበባ — የትውልድ ከተማዬ።
+            አዲስ አበባ: የትውልድ ከተማዬ።
           </p>
         </div>
 

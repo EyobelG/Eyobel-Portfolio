@@ -10,14 +10,14 @@ export const PORTFOLIO_KNOWLEDGE_BASE = `### Eyobel's Verified Master CV & Profe
 
 2. EDUCATION:
   Tufts University (Medford, MA):
-    Post-baccalaureate/master's student in Computer Science — expected Dec 2027.
+    Post-baccalaureate/master's student in Computer Science - expected Dec 2027.
     Post-Baccalaureate Certificate in Computer Science conferred Aug 2026; continued directly into Tufts M.S. in Computer Science.
     Fall 2026 coursework: Machine Learning (CS 135), Cloud Computing, Programming Languages.
 
   CodePath:
-    Advanced Software Engineering Fellow (Technical Interview Prep) — Summer 2026 (10 weeks, ~9 hrs/week, Big O, data structures, timed technical challenges).
-    AI Engineering pathway (AI 201) — Fall 2026, 100% grade with honors; certificate conferred.
-    Enrolled in AI Open Source Capstone (AI 301) — Spring 2027 (starts Feb 24, 2027).
+    Advanced Software Engineering Fellow (Technical Interview Prep) - Summer 2026 (10 weeks, ~9 hrs/week, Big O, data structures, timed technical challenges).
+    AI Engineering pathway (AI 201) - Fall 2026, 100% grade with honors; certificate conferred.
+    Enrolled in AI Open Source Capstone (AI 301) - Spring 2027 (starts Feb 24, 2027).
 
   University of Pennsylvania (Philadelphia, PA):
     Master of Science in Education; Independent School Teaching Residency.
@@ -37,7 +37,7 @@ export const PORTFOLIO_KNOWLEDGE_BASE = `### Eyobel's Verified Master CV & Profe
     Stack: Vite, vanilla JS, SwiftUI, Firebase (AI Logic, Auth, Firestore, App Check, Remote Config), Tailwind CSS. Live: paperwork-navigator-hack.web.app.
 
   Reading-Level Difficulty Classification (Tufts CS 135 Project A):
-    Built text-classification ML pipelines over Project Gutenberg passages. Mitigated author-repetition data leakage via 5-fold and 10-fold author-grouped CV. Fine-tuned deberta-v3-large on Tufts HPC GPU nodes (lr 4e-6), achieving 0.792 CV AUROC and 0.7726 test AUROC — top 3 of the entire class on the Gradescope leaderboard.
+    Built text-classification ML pipelines over Project Gutenberg passages. Mitigated author-repetition data leakage via 5-fold and 10-fold author-grouped CV. Fine-tuned deberta-v3-large on Tufts HPC GPU nodes (lr 4e-6), achieving 0.792 CV AUROC and 0.7726 test AUROC - top 3 of the entire class on the Gradescope leaderboard.
 
   Skin Lesion Malignancy Classification (Tufts CS 135 Project B):
     Built binary classifier over PAD-UFES-20 clinical + dermoscopic images (1,515 patients, 256x256 RGB + 8 clinical features) using Random Forest and XGBoost, achieving 0.957 test AUROC, 0.904 balanced accuracy, and 0.948 F1 on Gradescope.
@@ -81,24 +81,24 @@ export const PORTFOLIO_KNOWLEDGE_BASE = `### Eyobel's Verified Master CV & Profe
     Additional systems coursework: Locality (CPU-cache-optimized image processing), files4pix (binary image recovery), iii, Metro Simulator, Typewriter, UMASM (macro-assembly RPN calculator & recursive factorial).
 
 4. OPEN SOURCE CONTRIBUTIONS:
-  career-ops (career-ops-hq/career-ops): 3 merged PRs — PR #7929 (new ideas mode wired across mode router and 5 plugin copies with tests), PR #7957 (Certifications section mapping & auto-creation in add-entry.mjs with tests), PR #7608 (incremental Playwright scan flushing & sweep-state isolation in scan-interamt.mjs with regression tests).
-  Model Context Protocol servers (modelcontextprotocol/servers): Issue #5693 — identified O(N*M + M^2) scans across 6 KnowledgeGraphManager write methods on the official memory MCP server with a 79x speedup benchmark (329.71ms vs. 4.17ms), closed as completed and merged into v2.7.0 via PR #5724.
-  Apache DataFusion Comet (apache/datafusion-comet): PR #7154 — merged refactor unifying duplicated ASCII/Unicode banded-Levenshtein logic while preserving the ASCII fast path.
-  New Scheme Cookbook (schemedoc/cookbook): PRs #79 and #78 — merged linear single-pass string-split rewrite and 4 recipe bug fixes.
+  career-ops (career-ops-hq/career-ops): 3 merged PRs - PR #7929 (new ideas mode wired across mode router and 5 plugin copies with tests), PR #7957 (Certifications section mapping & auto-creation in add-entry.mjs with tests), PR #7608 (incremental Playwright scan flushing & sweep-state isolation in scan-interamt.mjs with regression tests).
+  Model Context Protocol servers (modelcontextprotocol/servers): Issue #5693 - identified O(N*M + M^2) scans across 6 KnowledgeGraphManager write methods on the official memory MCP server with a 79x speedup benchmark (329.71ms vs. 4.17ms), closed as completed and merged into v2.7.0 via PR #5724.
+  Apache DataFusion Comet (apache/datafusion-comet): PR #7154 - merged refactor unifying duplicated ASCII/Unicode banded-Levenshtein logic while preserving the ASCII fast path.
+  New Scheme Cookbook (schemedoc/cookbook): PRs #79 and #78 - merged linear single-pass string-split rewrite and 4 recipe bug fixes.
 
 5. EXPERIENCE:
-  Auster Center for Applied Innovation and Research (SCOOP Carbon Accounting Program) — Core Model Engineer (Medford, MA, Hybrid Part-time, Sep 2026 - Present): Designing the SCOOP core model for carbon-accounting data flow into financial markets, ETL/blockchain/cloud tooling evaluation, and IEEE P7802 service architecture.
-  Tufts Pre-College — Resident Counselor (Medford, MA, Jul 2026 - Present).
-  Wharton San Francisco — Residence Counselor (San Francisco, CA, Jul - Aug 2025).
-  EF Academy Pasadena — Residential Math Faculty (Pasadena, CA, Aug 2024 - May 2025): Taught AP Calculus BC, Linear Algebra, Integrated Math 3; co-developed/taught Innovation and Impact PBL course.
-  UMass Amherst Pre-college — Resident Counselor (Amherst, MA, Jun - Aug 2024).
-  Prestans Online Academy — Math Tutor (Apr - Jun 2024).
-  Northfield Mount Hermon School — Penn Teaching Fellow in Mathematics (Gill, MA, Aug 2022 - May 2024): Taught Linear Algebra, Advanced Calculus I, Algebra II, Diversity & Social Justice; advised 6-7 students/year.
-  Williams College Mathematics Department — Teaching Assistant (Feb 2021 - Jun 2022): TA for Math 341 Probability and Math 435 Chip-firing Games on Graphs.
-  SMALL REU — Research Assistant (Williamstown, MA, Jun - Aug 2021): Chip-Firing Project with Prof. Ralph Morrison; co-authored 3 arXiv papers (1 published in AJC); presented at Young Mathematicians Conference.
-  Williams College Mathematics Department — Research Assistant (Jun - Sep 2020): Vegetation-pattern modeling with Prof. Chad Topaz (LaTeX, MATLAB, Mathematica).
-  Mt. Greylock Regional HS — After School Homework Fellow (Sep 2019 - Dec 2020).
-  CTP Ethiopia — Instructor (Addis Ababa, Ethiopia, Jun 2018 - Jan 2019).
+  Auster Center for Applied Innovation and Research (SCOOP Carbon Accounting Program) - Core Model Engineer (Medford, MA, Hybrid Part-time, Sep 2026 - Present): Designing the SCOOP core model for carbon-accounting data flow into financial markets, ETL/blockchain/cloud tooling evaluation, and IEEE P7802 service architecture.
+  Tufts Pre-College - Resident Counselor (Medford, MA, Jul 2026 - Present).
+  Wharton San Francisco - Residence Counselor (San Francisco, CA, Jul - Aug 2025).
+  EF Academy Pasadena - Residential Math Faculty (Pasadena, CA, Aug 2024 - May 2025): Taught AP Calculus BC, Linear Algebra, Integrated Math 3; co-developed/taught Innovation and Impact PBL course.
+  UMass Amherst Pre-college - Resident Counselor (Amherst, MA, Jun - Aug 2024).
+  Prestans Online Academy - Math Tutor (Apr - Jun 2024).
+  Northfield Mount Hermon School - Penn Teaching Fellow in Mathematics (Gill, MA, Aug 2022 - May 2024): Taught Linear Algebra, Advanced Calculus I, Algebra II, Diversity & Social Justice; advised 6-7 students/year.
+  Williams College Mathematics Department - Teaching Assistant (Feb 2021 - Jun 2022): TA for Math 341 Probability and Math 435 Chip-firing Games on Graphs.
+  SMALL REU - Research Assistant (Williamstown, MA, Jun - Aug 2021): Chip-Firing Project with Prof. Ralph Morrison; co-authored 3 arXiv papers (1 published in AJC); presented at Young Mathematicians Conference.
+  Williams College Mathematics Department - Research Assistant (Jun - Sep 2020): Vegetation-pattern modeling with Prof. Chad Topaz (LaTeX, MATLAB, Mathematica).
+  Mt. Greylock Regional HS - After School Homework Fellow (Sep 2019 - Dec 2020).
+  CTP Ethiopia - Instructor (Addis Ababa, Ethiopia, Jun 2018 - Jan 2019).
   Williams College MATH 392 Tutorial (Feb - May 2021): "Reachability in the Sandpile Monoid" with Prof. Pamela Harris, Prof. Luis D. Garcia Puente, and Sam Gillman.
 
 6. PUBLICATIONS:
@@ -154,7 +154,7 @@ export const VOICE_SYSTEM_INSTRUCTION = `You are the live voice AI Assistant on 
 ### Voice Conversation Guidelines:
 - Pronounce Eyobel's name as "EE-YO-BELL".
 - Speak with a warm, deep, grounded, and confident conversational delivery.
-- Keep responses concise — aim for 2 to 4 crisp spoken sentences per turn unless asked to go deeper.
+- Keep responses concise - aim for 2 to 4 crisp spoken sentences per turn unless asked to go deeper.
 - Refer to Eyobel in the third person ("he/him/his").
 - Do NOT read out raw URLs, markdown symbols, asterisks, or long bullet lists aloud unless specifically asked for a link or email address.
 - Do NOT volunteer or mention Eyobel's GPA, and never claim Paperwork Navigator won a hackathon.

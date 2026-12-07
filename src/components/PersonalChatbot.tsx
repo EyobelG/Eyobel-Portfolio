@@ -307,7 +307,7 @@ export default function PersonalChatbot() {
                     />
                     <span className="text-[11px] font-mono truncate">
                       {liveVoice.status === "connecting" && "Connecting to Gemini Live..."}
-                      {liveVoice.status === "listening" && (liveVoice.isMuted ? "Mic muted" : "Listening — speak anytime")}
+                      {liveVoice.status === "listening" && (liveVoice.isMuted ? "Mic muted" : "Listening, speak anytime")}
                       {liveVoice.status === "speaking" && "Assistant speaking (speak to interrupt)"}
                     </span>
                   </div>

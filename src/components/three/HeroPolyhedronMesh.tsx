@@ -615,7 +615,7 @@ export default function HeroPolyhedronMesh() {
         pointerRef.current.inside = false;
       }}
       className="relative w-[200px] h-[200px] sm:w-[220px] sm:h-[220px] xl:w-[244px] xl:h-[244px] shrink-0 select-none group"
-      aria-label="Interactive 3D icosahedron graph mesh — hover or click vertices to propagate edge pulses"
+      aria-label="Interactive 3D icosahedron graph mesh: hover or click vertices to propagate edge pulses"
       role="img"
     >
       {/* Subtle Obsidian + Electric Violet ambient radial glow behind the 3D polyhedron */}
