@@ -48,31 +48,63 @@ function SnakeTextLoop({
 
 export function FlightRoute() {
   const reduced = useReducedMotion();
-  const pathId = React.useId();
+  const uid = React.useId();
+  const pathId = `${uid}-path`;
+  const gradId = `${uid}-grad`;
+  const shadowId = `${uid}-shadow`;
+
+  const plane3D = (
+    <g filter={`url(#${shadowId})`}>
+      {/* Far / upper swept wing */}
+      <path d="M 3,-1.3 L -2.5,-9 L -5,-9 L -1.5,-1.3 Z" fill="#93c5fd" />
+      {/* Tail horizontal stabilizers */}
+      <path d="M -5.5,-1 L -9,-4.6 L -10.5,-4.6 L -8,-1 Z" fill="#60a5fa" />
+      <path d="M -5.5,1 L -9,4.6 L -10.5,4.6 L -8,1 Z" fill="#2563eb" />
+      {/* 3D shaded fuselage pointing RIGHT (+x) */}
+      <path
+        d="M -10,-1.4 C -4,-1.8 4,-1.8 10.5,0 C 4,1.8 -4,1.8 -10,1.4 L -11,0 Z"
+        fill={`url(#${gradId})`}
+      />
+      {/* Near / lower swept wing (darker for 3D depth) */}
+      <path d="M 3,1.3 L -2.5,9 L -5,9 L -1.5,1.3 Z" fill="#3b82f6" />
+      {/* Cockpit windshield */}
+      <path d="M 5.5,-0.7 C 7,-0.6 8.2,-0.3 8.8,0 C 8.2,0.3 7,0.6 5.5,0.7 Z" fill="#1e293b" opacity="0.85" />
+    </g>
+  );
 
   return (
     <span
       className="inline-flex items-center align-middle mx-2 select-none"
-      aria-label="flying to"
+      aria-label="flying from Addis Ababa to Medford"
     >
       <svg
-        width="96"
-        height="28"
-        viewBox="0 0 96 28"
+        width="104"
+        height="30"
+        viewBox="0 0 104 30"
         className="overflow-visible text-tufts-blue-light"
         aria-hidden="true"
       >
-        <circle cx="4" cy="20" r="2.5" fill="currentColor" opacity="0.65" />
-        <circle cx="92" cy="20" r="2.5" fill="currentColor" opacity="0.95" />
+        <defs>
+          <linearGradient id={gradId} x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#eff6ff" />
+            <stop offset="50%" stopColor="#93c5fd" />
+            <stop offset="100%" stopColor="#2563eb" />
+          </linearGradient>
+          <filter id={shadowId} x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="2.5" stdDeviation="1.4" floodColor="#0f172a" floodOpacity="0.35" />
+          </filter>
+        </defs>
+        <circle cx="4" cy="21" r="2.5" fill="currentColor" opacity="0.65" />
+        <circle cx="100" cy="21" r="2.5" fill="currentColor" opacity="0.95" />
         {!reduced && (
-          <circle cx="92" cy="20" r="2.5" fill="none" stroke="currentColor" strokeWidth="1.2">
-            <animate attributeName="r" values="2.5;8;2.5" dur="3.4s" repeatCount="indefinite" />
+          <circle cx="100" cy="21" r="2.5" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <animate attributeName="r" values="2.5;8.5;2.5" dur="3.4s" repeatCount="indefinite" />
             <animate attributeName="opacity" values="0.7;0;0.7" dur="3.4s" repeatCount="indefinite" />
           </circle>
         )}
         <path
           id={pathId}
-          d="M 4,20 Q 48,0 92,20"
+          d="M 4,21 Q 52,0 100,21"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
@@ -90,18 +122,10 @@ export function FlightRoute() {
           )}
         </path>
         {reduced ? (
-          <g transform="translate(48, 10)">
-            <path
-              d="M-6,-1 L-2,-1 L2,-6 L4,-6 L1,-1 L6,-1 L8,-3 L9,-3 L8,0 L9,3 L8,3 L6,1 L1,1 L4,6 L2,6 L-2,1 L-6,1 Z"
-              fill="currentColor"
-            />
-          </g>
+          <g transform="translate(52, 10.5)">{plane3D}</g>
         ) : (
           <g>
-            <path
-              d="M-6,-1 L-2,-1 L2,-6 L4,-6 L1,-1 L6,-1 L8,-3 L9,-3 L8,0 L9,3 L8,3 L6,1 L1,1 L4,6 L2,6 L-2,1 L-6,1 Z"
-              fill="currentColor"
-            />
+            {plane3D}
             <animateMotion dur="3.4s" repeatCount="indefinite" rotate="auto">
               <mpath href={`#${pathId}`} />
             </animateMotion>
