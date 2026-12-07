@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fira+Code:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fira+Code:wght@400;500;600&family=Noto+Serif+Ethiopic:wght@400;600;700&display=swap');
 @import "tailwindcss";
 @custom-variant dark (&:where(:not(.light-theme), :not(.light-theme) *));
 
@@ -337,4 +337,40 @@ button:not(.no-3d):disabled {
 
 @media (prefers-reduced-motion: reduce) {
   .eg-cube { animation: none; transform: rotateX(-18deg) rotateY(28deg); }
+}
+
+/* Ethiopic typography & horizontal marquee for Section 01B */
+.font-ethiopic {
+  font-family: 'Noto Serif Ethiopic', 'Playfair Display', serif;
+  letter-spacing: 0.04em;
+}
+
+@keyframes ethiopic-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ethiopic-marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.ethiopic-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ethiopic-marquee 26s linear infinite;
+}
+
+.ethiopic-marquee-container:hover .ethiopic-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ethiopic-marquee-track {
+    animation: none;
+  }
 }

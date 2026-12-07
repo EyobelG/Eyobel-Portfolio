@@ -25,7 +25,8 @@ import {
   Moon,
   Camera,
   GitPullRequest,
-  Plane
+  Plane,
+  Search
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -42,6 +43,7 @@ import InteractivePortrait from "./components/InteractivePortrait";
 import OriginSection, { FlightRoute } from "./components/OriginSection";
 import FlowFieldBackground from "./components/FlowFieldBackground";
 import AccentPicker from "./components/AccentPicker";
+import CommandPalette from "./components/CommandPalette";
 
 const HeroPolyhedronMesh = React.lazy(() => import("./components/three/HeroPolyhedronMesh"));
 import PersonalChatbot from "./components/PersonalChatbot";
@@ -68,6 +70,18 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [heroTyped, setHeroTyped] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   useEffect(() => {
     if (isDarkMode) {
@@ -257,6 +271,18 @@ export default function App() {
                 <span>Medford, MA, USA</span>
               </div>
             </div>
+            <button
+              type="button"
+              onClick={() => setCmdOpen(true)}
+              className="w-full flex items-center justify-between px-3 py-2 rounded-xl border border-cream-border bg-cream-card/70 hover:border-williams-gold/50 text-xs font-mono text-charcoal-light hover:text-charcoal transition-colors"
+              title="Open Command Palette (Cmd+K)"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Search className="w-3.5 h-3.5 text-williams-gold" />
+                <span>Command Menu</span>
+              </span>
+              <kbd className="px-1.5 py-0.5 text-[10px] rounded border border-cream-border">⌘K</kbd>
+            </button>
           </div>
 
           {/* TABLE OF CONTENTS NAVIGATION */}
@@ -813,6 +839,20 @@ export default function App() {
         </div>
       </main>
       <PersonalChatbot />
+      <CommandPalette
+        isOpen={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        sections={sections.map(({ id, label }) => ({ id, label }))}
+        isDarkMode={isDarkMode}
+        onToggleTheme={() => setIsDarkMode((prev) => !prev)}
+        onNavigateSection={(id) => {
+          document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        }}
+        onOpenProject={(projectId) => {
+          document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+          window.dispatchEvent(new CustomEvent("eyobel:open-project", { detail: projectId }));
+        }}
+      />
     </div>
   );
 }

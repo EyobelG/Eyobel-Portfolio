@@ -14,6 +14,7 @@ import {
 } from "framer-motion";
 import ProjectSimulator from "./ProjectSimulator";
 import ScoopWordmark from "./ScoopWordmark";
+import { QuantFolioMiniWidget, ProvenanceGuardMiniWidget } from "./ProjectCardWidgets";
 import { type ProjectSceneVariant } from "./three/ProjectScene3D";
 
 const ProjectScene3D = React.lazy(() => import("./three/ProjectScene3D"));
@@ -289,6 +290,8 @@ function BentoProjectCard({
             <p className={`text-sm text-charcoal-light leading-relaxed ${featured ? "line-clamp-4" : "line-clamp-3"}`}>
               {project.description}
             </p>
+            {project.id === "proj-quantfolio" && <QuantFolioMiniWidget />}
+            {project.id === "proj-19" && <ProvenanceGuardMiniWidget />}
           </div>
 
           <div
@@ -357,6 +360,20 @@ export default function ProjectGrid() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [showCoursework, setShowCoursework] = useState<boolean>(false);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
+
+  React.useEffect(() => {
+    const onOpenProject = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      const found = PROJECTS_DATA.find((p) => p.id === id);
+      if (found) {
+        setSelectedCategory("All");
+        if (found.coursework) setShowCoursework(true);
+        setActiveProject(found);
+      }
+    };
+    window.addEventListener("eyobel:open-project", onOpenProject);
+    return () => window.removeEventListener("eyobel:open-project", onOpenProject);
+  }, []);
 
   const categories = ["All", "Systems", "Theory/Math", "Web Apps", "Machine Learning"];
 

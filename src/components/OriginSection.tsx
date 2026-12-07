@@ -6,45 +6,7 @@ const OSM_BBOX = "38.738,9.028,38.768,9.048";
 const OSM_MARKER_LAT = 9.0358;
 const OSM_MARKER_LON = 38.7526;
 
-function SnakeTextLoop({
-  text,
-  duration = 22
-}: {
-  text: string;
-  duration?: number;
-}) {
-  const reduced = useReducedMotion();
-  const pathId = React.useId();
-  const repeated = Array(8).fill(text).join(" ");
-
-  return (
-    <svg
-      viewBox="0 0 400 320"
-      preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-0 w-full h-full overflow-visible z-0"
-      aria-hidden="true"
-    >
-      <path id={pathId} d="M 16,16 H 384 V 304 H 16 Z" fill="none" />
-      <text
-        className="font-serif"
-        style={{ fontSize: 12, fill: "#6ba7e6", fillOpacity: 0.7 }}
-      >
-        <textPath href={`#${pathId}`} startOffset="0%">
-          {repeated}
-          {!reduced && (
-            <animate
-              attributeName="startOffset"
-              from="0%"
-              to="100%"
-              dur={`${duration}s`}
-              repeatCount="indefinite"
-            />
-          )}
-        </textPath>
-      </text>
-    </svg>
-  );
-}
+const JEWEL_STARS = ["#1E7F4F", "#D99B26", "#C83E3B"] as const;
 
 export function FlightRoute() {
   const reduced = useReducedMotion();
@@ -136,13 +98,54 @@ export function FlightRoute() {
   );
 }
 
+function EthiopicMarqueeStrip() {
+  const segments = Array.from({ length: 6 }, (_, i) => i);
+
+  const renderPass = (keyPrefix: string) => (
+    <div className="flex items-center shrink-0" aria-hidden={keyPrefix === "b" ? "true" : undefined}>
+      {segments.map((idx) => {
+        const starA = JEWEL_STARS[idx % JEWEL_STARS.length];
+        const starB = JEWEL_STARS[(idx + 1) % JEWEL_STARS.length];
+        return (
+          <span key={`${keyPrefix}-${idx}`} className="inline-flex items-center gap-3 pr-3">
+            <span className="font-ethiopic text-sm tracking-wide text-[#E5B95C]/70 group-hover:text-[#E5B95C] transition-colors">
+              እዮቤል ገብሬ
+            </span>
+            <span style={{ color: starA }} className="text-sm leading-none" aria-hidden="true">
+              ⋆
+            </span>
+            <span className="font-ethiopic text-sm tracking-wide text-[#E5B95C]/70 group-hover:text-[#E5B95C] transition-colors">
+              አዲስ አበባ
+            </span>
+            <span style={{ color: starB }} className="text-sm leading-none" aria-hidden="true">
+              ⋆
+            </span>
+          </span>
+        );
+      })}
+    </div>
+  );
+
+  return (
+    <div
+      className="ethiopic-marquee-container group overflow-hidden ethiopic-marquee-mask rounded-xl border border-cream-border/70 bg-cream-card/55 py-2.5 px-2 select-none"
+      title="Hover to pause"
+    >
+      <div className="ethiopic-marquee-track">
+        {renderPass("a")}
+        {renderPass("b")}
+      </div>
+    </div>
+  );
+}
+
 export default function OriginSection() {
   return (
-    <div className="relative">
-      <SnakeTextLoop text="እዮቤል ገብሬ ⋆ አዲስ አበባ ⋆ " />
+    <div className="space-y-6">
+      <EthiopicMarqueeStrip />
 
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-        <div className="md:col-span-7 space-y-4 text-sm text-charcoal-light leading-relaxed">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div className="md:col-span-7 space-y-5 text-sm text-charcoal-light leading-relaxed">
           <p>
             I was born and raised in <strong>Addis Ababa, Ethiopia</strong>, a
             city built across seven hills nearly 2,400 meters above sea level,
@@ -151,9 +154,23 @@ export default function OriginSection() {
             how I approach problems: patient, resourceful, and comfortable
             building things from first principles.
           </p>
-          <p className="font-serif text-lg text-charcoal" lang="am">
-            አዲስ አበባ: የትውልድ ከተማዬ።
-          </p>
+
+          {/* Editorial Amharic pull-quote callout */}
+          <blockquote className="relative flex items-stretch gap-4 rounded-2xl border border-cream-border bg-cream-card/75 px-4 py-3.5 shadow-sm">
+            <div className="flex flex-col w-1 shrink-0 rounded-full overflow-hidden" aria-hidden="true">
+              <span className="flex-1 bg-[#1E7F4F]" />
+              <span className="flex-1 bg-[#D99B26]" />
+              <span className="flex-1 bg-[#C83E3B]" />
+            </div>
+            <div className="space-y-1">
+              <p className="font-ethiopic text-lg sm:text-xl font-semibold tracking-wide text-[#E5B95C] [.light-theme_&]:text-[#9A6B12]" lang="am">
+                አዲስ አበባ: የትውልድ ከተማዬ።
+              </p>
+              <footer className="font-mono text-[10px] uppercase tracking-widest text-charcoal-light/85">
+                ADDIS ABABA: MY HOMETOWN • 9.03° N, 38.74° E
+              </footer>
+            </div>
+          </blockquote>
         </div>
 
         <div className="md:col-span-5">
@@ -168,7 +185,7 @@ export default function OriginSection() {
           <a
             href={`https://www.openstreetmap.org/?mlat=${OSM_MARKER_LAT}&mlon=${OSM_MARKER_LON}#map=15/${OSM_MARKER_LAT}/${OSM_MARKER_LON}`}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noreferrer"
             className="text-[11px] font-mono text-charcoal-light hover:text-tufts-blue-light mt-2 inline-block"
           >
             View Piassa, Addis Ababa on OpenStreetMap →
