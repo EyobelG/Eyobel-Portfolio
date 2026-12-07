@@ -168,6 +168,15 @@ export default function App() {
           </div>
         </div>
         <div className="flex items-center space-x-2">
+          <button
+            type="button"
+            onClick={() => setCmdOpen(true)}
+            className="p-2 rounded-lg hover:bg-zinc-200/50 dark:hover:bg-white/10 transition-all text-charcoal border border-cream-border/60"
+            title="Command Palette (Cmd+K)"
+            aria-label="Open Command Palette"
+          >
+            <Search className="w-4 h-4 text-williams-gold" />
+          </button>
           <AccentPicker />
           <button
             id="btn-mobile-theme-toggle"
