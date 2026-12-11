@@ -460,7 +460,7 @@ const TECH_STACK: TechSkill[] = [
     description: "In-editor pair programming, inline completions, and PR/code review acceleration across TypeScript, Python, and Swift.",
   },
   {
-    name: "Grok",
+    name: "Grok Bot",
     category: "tools",
     icon: Zap,
     color: "#71717A",
@@ -468,7 +468,7 @@ const TECH_STACK: TechSkill[] = [
     bgGlowClass: "hover:border-zinc-400/50 hover:shadow-zinc-400/20",
     level: "Intermediate",
     years: "Workflow Tool",
-    description: "Fast technical synthesis, real-time research, and architecture brainstorming.",
+    description: "xAI persistent cloud agent for autonomous PR workflows, bug reproduction, and browser/terminal automation.",
   }
 ];
 
@@ -796,7 +796,7 @@ const renderBrandLogo = (name: string, isHovered: boolean) => {
           <path d="M36 22 L32 14 M64 22 L68 14" stroke="#8B5CF6" strokeWidth="3.5" strokeLinecap="round" />
         </svg>
       );
-    case "Grok":
+    case "Grok Bot":
       return (
         <svg viewBox="0 0 100 100" className={`${baseClass} text-charcoal`} fill="none">
           <circle cx="50" cy="50" r="32" stroke="currentColor" strokeWidth="6" />
