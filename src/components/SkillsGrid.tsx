@@ -760,48 +760,35 @@ const renderBrandLogo = (name: string, isHovered: boolean) => {
       );
     case "Claude Code":
       return (
-        <svg viewBox="0 0 100 100" className={baseClass} fill="none">
-          <rect x="12" y="16" width="76" height="68" rx="16" fill="var(--color-cream-card)" stroke="#D97757" strokeWidth="4.5" />
-          <path d="M28 40 L42 50 L28 60" stroke="#D97757" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
-          <line x1="48" y1="60" x2="70" y2="60" stroke="#D97757" strokeWidth="5.5" strokeLinecap="round" />
-          {/* Anthropic starburst spark */}
-          <path d="M66 28 V40 M60 34 H72 M62 30 L70 38 M70 30 L62 38" stroke="#D97757" strokeWidth="3" strokeLinecap="round" />
-        </svg>
+        <img
+          src="/logos/claude-code.svg"
+          alt="Claude Code Logo"
+          className={baseClass}
+        />
       );
     case "Antigravity":
       return (
-        <svg viewBox="0 0 100 100" className={baseClass} fill="none">
-          <circle cx="50" cy="50" r="38" fill="var(--color-cream-card)" stroke="#38BDF8" strokeWidth="4" strokeDasharray="6 4" opacity="0.65" />
-          {/* Ascending A-delta wing */}
-          <path d="M50 18 L72 72 L50 60 L28 72 Z" fill="#38BDF8" fillOpacity="0.18" stroke="#38BDF8" strokeWidth="4.5" strokeLinejoin="round" />
-          <circle cx="50" cy="46" r="4.5" fill="#38BDF8" />
-        </svg>
+        <img
+          src="/logos/antigravity.svg"
+          alt="Antigravity Logo"
+          className={baseClass}
+        />
       );
     case "GitHub Copilot":
       return (
-        <svg viewBox="0 0 100 100" className={baseClass} fill="none">
-          {/* Copilot visor/helmet silhouette */}
-          <path
-            d="M24 44 C24 27 35 18 50 18 C65 18 76 27 76 44 V60 C76 70 66 76 50 76 C34 76 24 70 24 60 Z"
-            fill="var(--color-cream-card)"
-            stroke="#8B5CF6"
-            strokeWidth="4.5"
-          />
-          {/* Visor band */}
-          <rect x="28" y="42" width="44" height="20" rx="10" fill="#8B5CF6" fillOpacity="0.2" stroke="#8B5CF6" strokeWidth="3.5" />
-          {/* Visor eyes */}
-          <line x1="41" y1="48" x2="41" y2="56" stroke="#8B5CF6" strokeWidth="4.5" strokeLinecap="round" />
-          <line x1="59" y1="48" x2="59" y2="56" stroke="#8B5CF6" strokeWidth="4.5" strokeLinecap="round" />
-          {/* Antennae */}
-          <path d="M36 22 L32 14 M64 22 L68 14" stroke="#8B5CF6" strokeWidth="3.5" strokeLinecap="round" />
-        </svg>
+        <img
+          src="/logos/github-copilot.svg"
+          alt="GitHub Copilot Logo"
+          className={`${baseClass} dark:invert`}
+        />
       );
     case "Grok Bot":
       return (
-        <svg viewBox="0 0 100 100" className={`${baseClass} text-charcoal`} fill="none">
-          <circle cx="50" cy="50" r="32" stroke="currentColor" strokeWidth="6" />
-          <line x1="22" y1="78" x2="78" y2="22" stroke="currentColor" strokeWidth="6.5" strokeLinecap="round" />
-        </svg>
+        <img
+          src="/logos/grok-bot.svg"
+          alt="Grok Bot Logo"
+          className={`${baseClass} dark:invert`}
+        />
       );
     default:
       return null;
