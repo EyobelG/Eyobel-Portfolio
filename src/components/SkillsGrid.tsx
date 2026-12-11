@@ -129,7 +129,7 @@ const GoIcon: React.ComponentType<any> = (props) => (
 // Detailed tech stack with brand colors, descriptions and icons
 interface TechSkill {
   name: string;
-  category: "languages" | "web" | "systems" | "tools";
+  category: "languages" | "web" | "systems" | "pl" | "tools";
   icon: React.ComponentType<any>;
   color: string; // Tailwind color or hex for custom glows
   accentClass: string; // Tailwind text color
@@ -362,18 +362,18 @@ const TECH_STACK: TechSkill[] = [
   },
   {
     name: "Scheme",
-    category: "languages",
+    category: "pl",
     icon: Braces,
     color: "#9F1D20",
     accentClass: "text-[#9f1d20]",
     bgGlowClass: "hover:border-[#9f1d20]/50 hover:shadow-[#9f1d20]/20",
     level: "Intermediate",
     years: "Current coursework",
-    description: "Functional programming, recursion, and interpreter design in Tufts Programming Languages.",
+    description: "Functional programming, recursion, and interpreter design in Tufts CS 105 (Programming Languages).",
   },
   {
     name: "Standard ML (SML)",
-    category: "languages",
+    category: "pl",
     icon: Braces,
     color: "#DA291C",
     accentClass: "text-[#da291c]",
@@ -381,6 +381,17 @@ const TECH_STACK: TechSkill[] = [
     level: "Intermediate",
     years: "Current coursework",
     description: "Meta Language: static typing, pattern matching, and algebraic datatypes in Tufts CS 105 (Programming Languages).",
+  },
+  {
+    name: "μSmalltalk",
+    category: "pl",
+    icon: Braces,
+    color: "#2563EB",
+    accentClass: "text-[#2563eb]",
+    bgGlowClass: "hover:border-[#2563eb]/50 hover:shadow-[#2563eb]/20",
+    level: "Intermediate",
+    years: "Current coursework",
+    description: "Pure object-oriented message passing, blocks/closures, and metaclass dispatch in Tufts CS 105 (Programming Languages).",
   },
   {
     name: "Machine Learning",
@@ -414,6 +425,50 @@ const TECH_STACK: TechSkill[] = [
     level: "Intermediate",
     years: "1+ Years",
     description: "Statistical computing, exploratory data analysis, and mathematical modeling.",
+  },
+  {
+    name: "Claude Code",
+    category: "tools",
+    icon: Terminal,
+    color: "#D97757",
+    accentClass: "text-[#d97757]",
+    bgGlowClass: "hover:border-[#d97757]/50 hover:shadow-[#d97757]/20",
+    level: "Proficient",
+    years: "Daily Workflow",
+    description: "Agentic CLI engineering for multi-file refactoring, MCP tool integration, and automated test verification.",
+  },
+  {
+    name: "Antigravity",
+    category: "tools",
+    icon: Cpu,
+    color: "#38BDF8",
+    accentClass: "text-[#38bdf8]",
+    bgGlowClass: "hover:border-[#38bdf8]/50 hover:shadow-[#38bdf8]/20",
+    level: "Proficient",
+    years: "Daily Workflow",
+    description: "Agentic IDE & CLI orchestration for full-stack feature delivery, browser verification, and parallel subagents.",
+  },
+  {
+    name: "GitHub Copilot",
+    category: "tools",
+    icon: Code,
+    color: "#8B5CF6",
+    accentClass: "text-[#8b5cf6]",
+    bgGlowClass: "hover:border-[#8b5cf6]/50 hover:shadow-[#8b5cf6]/20",
+    level: "Proficient",
+    years: "2+ Years",
+    description: "In-editor pair programming, inline completions, and PR/code review acceleration across TypeScript, Python, and Swift.",
+  },
+  {
+    name: "Grok",
+    category: "tools",
+    icon: Zap,
+    color: "#71717A",
+    accentClass: "text-zinc-500",
+    bgGlowClass: "hover:border-zinc-400/50 hover:shadow-zinc-400/20",
+    level: "Intermediate",
+    years: "Workflow Tool",
+    description: "Fast technical synthesis, real-time research, and architecture brainstorming.",
   }
 ];
 
@@ -504,38 +559,44 @@ const renderBrandLogo = (name: string, isHovered: boolean) => {
       );
     case "Scheme":
       return (
-        <svg viewBox="0 0 100 100" className={baseClass}>
-          <circle cx="50" cy="50" r="42" fill="var(--color-cream-card)" stroke="#9F1D20" strokeWidth="5" />
-          <text
-            x="50"
-            y="50"
-            fill="#9F1D20"
-            fontSize="52"
-            fontFamily="Georgia, 'Times New Roman', serif"
-            fontWeight="bold"
-            textAnchor="middle"
-            dominantBaseline="central"
-          >
-            &#955;
-          </text>
+        <svg viewBox="0 0 100 100" className={baseClass} fill="none">
+          <rect x="12" y="12" width="76" height="76" rx="18" fill="var(--color-cream-card)" stroke="#9F1D20" strokeWidth="4.5" />
+          {/* Lisp/Scheme S-expression parentheses */}
+          <path d="M31 28 C21 38 21 62 31 72" stroke="#9F1D20" strokeWidth="4.5" strokeLinecap="round" opacity="0.55" />
+          <path d="M69 28 C79 38 79 62 69 72" stroke="#9F1D20" strokeWidth="4.5" strokeLinecap="round" opacity="0.55" />
+          {/* Geometric lambda */}
+          <path d="M39 29 L46 29 L61 71 M50 47 L38 71" stroke="#9F1D20" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
     case "Standard ML (SML)":
       return (
-        <svg viewBox="0 0 100 100" className={baseClass}>
-          <circle cx="50" cy="50" r="42" fill="var(--color-cream-card)" stroke="#DA291C" strokeWidth="5" />
-          <text
-            x="50"
-            y="50"
-            fill="#DA291C"
-            fontSize="30"
-            fontFamily="'Fira Code', ui-monospace, monospace"
-            fontWeight="bold"
-            textAnchor="middle"
-            dominantBaseline="central"
-          >
-            ML
-          </text>
+        <svg viewBox="0 0 100 100" className={baseClass} fill="none">
+          <rect x="12" y="12" width="76" height="76" rx="18" fill="var(--color-cream-card)" stroke="#DA291C" strokeWidth="4.5" />
+          {/* Polymorphic type arrow accent */}
+          <path d="M26 70 H70 M63 64 L71 70 L63 76" stroke="#DA291C" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" opacity="0.7" />
+          {/* Geometric M and L */}
+          <path d="M26 56 V30 L37 44 L48 30 V56" stroke="#DA291C" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M58 30 V56 H74" stroke="#DA291C" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "μSmalltalk":
+      return (
+        <svg viewBox="0 0 100 100" className={baseClass} fill="none">
+          {/* Iconic Smalltalk hot-air balloon silhouette */}
+          <path
+            d="M50 12 C30 12 20 26 20 42 C20 56 35 66 39 73 H61 C65 66 80 56 80 42 C80 26 70 12 50 12 Z"
+            fill="var(--color-cream-card)"
+            stroke="#2563EB"
+            strokeWidth="4.5"
+            strokeLinejoin="round"
+          />
+          {/* Balloon ribs */}
+          <path d="M50 12 C40 26 40 55 44 73 M50 12 C60 26 60 55 56 73" stroke="#2563EB" strokeWidth="2.5" opacity="0.35" />
+          {/* Basket & rigging */}
+          <path d="M41 73 L43 81 M59 73 L57 81" stroke="#2563EB" strokeWidth="3.5" strokeLinecap="round" />
+          <rect x="41" y="81" width="18" height="9" rx="2.5" fill="#2563EB" opacity="0.85" />
+          {/* Mu glyph */}
+          <path d="M43 52 V35 M43 45 C43 49 55 49 55 44 V35 M55 44 V47 C55 49 57 49 58 48" stroke="#2563EB" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
     case "Tufts HPC":
@@ -697,13 +758,58 @@ const renderBrandLogo = (name: string, isHovered: boolean) => {
           referrerPolicy="no-referrer"
         />
       );
+    case "Claude Code":
+      return (
+        <svg viewBox="0 0 100 100" className={baseClass} fill="none">
+          <rect x="12" y="16" width="76" height="68" rx="16" fill="var(--color-cream-card)" stroke="#D97757" strokeWidth="4.5" />
+          <path d="M28 40 L42 50 L28 60" stroke="#D97757" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="48" y1="60" x2="70" y2="60" stroke="#D97757" strokeWidth="5.5" strokeLinecap="round" />
+          {/* Anthropic starburst spark */}
+          <path d="M66 28 V40 M60 34 H72 M62 30 L70 38 M70 30 L62 38" stroke="#D97757" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+    case "Antigravity":
+      return (
+        <svg viewBox="0 0 100 100" className={baseClass} fill="none">
+          <circle cx="50" cy="50" r="38" fill="var(--color-cream-card)" stroke="#38BDF8" strokeWidth="4" strokeDasharray="6 4" opacity="0.65" />
+          {/* Ascending A-delta wing */}
+          <path d="M50 18 L72 72 L50 60 L28 72 Z" fill="#38BDF8" fillOpacity="0.18" stroke="#38BDF8" strokeWidth="4.5" strokeLinejoin="round" />
+          <circle cx="50" cy="46" r="4.5" fill="#38BDF8" />
+        </svg>
+      );
+    case "GitHub Copilot":
+      return (
+        <svg viewBox="0 0 100 100" className={baseClass} fill="none">
+          {/* Copilot visor/helmet silhouette */}
+          <path
+            d="M24 44 C24 27 35 18 50 18 C65 18 76 27 76 44 V60 C76 70 66 76 50 76 C34 76 24 70 24 60 Z"
+            fill="var(--color-cream-card)"
+            stroke="#8B5CF6"
+            strokeWidth="4.5"
+          />
+          {/* Visor band */}
+          <rect x="28" y="42" width="44" height="20" rx="10" fill="#8B5CF6" fillOpacity="0.2" stroke="#8B5CF6" strokeWidth="3.5" />
+          {/* Visor eyes */}
+          <line x1="41" y1="48" x2="41" y2="56" stroke="#8B5CF6" strokeWidth="4.5" strokeLinecap="round" />
+          <line x1="59" y1="48" x2="59" y2="56" stroke="#8B5CF6" strokeWidth="4.5" strokeLinecap="round" />
+          {/* Antennae */}
+          <path d="M36 22 L32 14 M64 22 L68 14" stroke="#8B5CF6" strokeWidth="3.5" strokeLinecap="round" />
+        </svg>
+      );
+    case "Grok":
+      return (
+        <svg viewBox="0 0 100 100" className={`${baseClass} text-charcoal`} fill="none">
+          <circle cx="50" cy="50" r="32" stroke="currentColor" strokeWidth="6" />
+          <line x1="22" y1="78" x2="78" y2="22" stroke="currentColor" strokeWidth="6.5" strokeLinecap="round" />
+        </svg>
+      );
     default:
       return null;
   }
 };
 
 export default function SkillsGrid() {
-  const [activeTab, setActiveTab] = useState<"all" | "languages" | "web" | "systems" | "tools" | "math_certs">("all");
+  const [activeTab, setActiveTab] = useState<"all" | "languages" | "web" | "systems" | "pl" | "tools" | "math_certs">("all");
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
   const [certViewerOpen, setCertViewerOpen] = useState(false);
 
@@ -716,7 +822,7 @@ export default function SkillsGrid() {
     <div className="space-y-8" id="skills-grid-wrapper">
       
       {/* Interactive Tabs Menu */}
-      <div className="flex flex-wrap items-center gap-2 bg-cream-card border border-cream-border p-2 rounded-2xl max-w-3xl shadow-md">
+      <div className="flex flex-wrap items-center gap-2 bg-cream-card border border-cream-border p-2 rounded-2xl max-w-4xl shadow-md">
         <button
           onClick={() => setActiveTab("all")}
           className={`px-4 py-2 text-xs font-mono font-bold rounded-xl transition-all cursor-pointer ${
@@ -756,6 +862,16 @@ export default function SkillsGrid() {
           }`}
         >
           Systems & Assembly
+        </button>
+        <button
+          onClick={() => setActiveTab("pl")}
+          className={`px-4 py-2 text-xs font-mono font-bold rounded-xl transition-all cursor-pointer ${
+            activeTab === "pl"
+              ? "bg-williams-purple text-white dark:text-williams-gold shadow-md border border-williams-gold/30"
+              : "text-charcoal-light hover:text-charcoal hover:bg-cream-card-sub"
+          }`}
+        >
+          PL Foundations
         </button>
         <button
           onClick={() => setActiveTab("tools")}
@@ -843,7 +959,15 @@ export default function SkillsGrid() {
                         {skill.name}
                       </span>
                       <span className="font-mono text-[9px] text-charcoal-light uppercase tracking-wider block">
-                        {skill.category === "languages" ? "Language" : skill.category === "web" ? "Web Stack" : skill.category === "systems" ? "Assembly" : "Tooling"}
+                        {skill.category === "languages"
+                          ? "Language"
+                          : skill.category === "web"
+                          ? "Web Stack"
+                          : skill.category === "systems"
+                          ? "Assembly"
+                          : skill.category === "pl"
+                          ? "PL Foundations"
+                          : "Tooling"}
                       </span>
                     </div>
                   </div>

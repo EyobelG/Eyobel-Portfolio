@@ -782,6 +782,8 @@ export const SKILLS_DATA = {
     { name: "MySQL", level: 85 },
     { name: "PostgreSQL", level: 80 },
     { name: "Scheme", level: 75 },
+    { name: "Standard ML (SML)", level: 75 },
+    { name: "μSmalltalk", level: 75 },
     { name: "R", level: 75 },
     { name: "MATLAB", level: 80 }
   ],
