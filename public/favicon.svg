@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <clipPath id="badge-inner">
+      <rect x="2" y="2" width="60" height="60" rx="12" />
+    </clipPath>
+  </defs>
+
+  <!-- Rounded square badge (#121316 fill, #3f3f46 border) -->
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#121316" stroke="#3f3f46" stroke-width="2" />
+
+  <!-- Subtle Ethiopian flag bottom accent bar (clipped inside border) -->
+  <g clip-path="url(#badge-inner)">
+    <rect x="2" y="56" width="20" height="6" fill="#078930" />
+    <rect x="22" y="56" width="20" height="6" fill="#FCDD09" />
+    <rect x="42" y="56" width="20" height="6" fill="#DA121A" />
+  </g>
+
+  <!-- Bold geometric "EG" initials (#f4f4f5) -->
+  <path
+    d="M12 16 H28 V20 H16 V26 H25 V30 H16 V36 H28 V40 H12 Z"
+    fill="#f4f4f5"
+  />
+  <path
+    d="M36 16 H52 V20 H40 V36 H48 V30 H44 V26 H52 V40 H36 Z"
+    fill="#f4f4f5"
+  />
+</svg>
