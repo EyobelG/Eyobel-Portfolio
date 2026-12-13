@@ -26,7 +26,9 @@ import {
   Camera,
   GitPullRequest,
   Plane,
-  Search
+  Search,
+  Pause,
+  Play
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -71,6 +73,7 @@ export default function App() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [heroTyped, setHeroTyped] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [skillsStaticView, setSkillsStaticView] = useState(false);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -679,19 +682,36 @@ export default function App() {
 
           {/* SECTION 6: SKILLS */}
           <section id="skills" className="scroll-mt-24 border-t border-cream-border/60 pt-16 space-y-6">
-            <div className="flex items-center space-x-4 mb-2">
-              <div className="w-10 h-10 rounded-xl bg-zinc-500/5 border border-zinc-500/10 flex items-center justify-center text-zinc-500 dark:text-zinc-400">
-                <Wrench className="w-5 h-5" />
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-2">
+              <div className="flex items-center space-x-4">
+                <div className="w-10 h-10 rounded-xl bg-zinc-500/5 border border-zinc-500/10 flex items-center justify-center text-zinc-500 dark:text-zinc-400">
+                  <Wrench className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-tufts-blue-light font-bold"><ScrambleText text="Section 06" revealEvery={1} /></span>
+                  <h3 className="font-serif text-2xl lg:text-3xl font-semibold text-charcoal tracking-tight leading-tight">
+                    <BlurWords text="Skill Set &amp; Professional Accreditations" />
+                  </h3>
+                </div>
               </div>
-              <div>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-tufts-blue-light font-bold"><ScrambleText text="Section 06" revealEvery={1} /></span>
-                <h3 className="font-serif text-2xl lg:text-3xl font-semibold text-charcoal tracking-tight leading-tight">
-                  <BlurWords text="Skill Set &amp; Professional Accreditations" />
-                </h3>
-              </div>
+
+              <button
+                type="button"
+                onClick={() => setSkillsStaticView((prev) => !prev)}
+                aria-pressed={skillsStaticView}
+                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl font-mono text-[11px] font-semibold border transition-all cursor-pointer ${
+                  skillsStaticView
+                    ? "bg-williams-purple text-white dark:text-williams-gold border-williams-gold/30 shadow-sm"
+                    : "bg-cream-card text-charcoal-light border-cream-border hover:text-charcoal hover:bg-cream-card-sub"
+                }`}
+                title={skillsStaticView ? "Resume marquee motion" : "Pause motion and show all skills at once"}
+              >
+                {skillsStaticView ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+                <span>{skillsStaticView ? "Resume Marquee" : "Static View"}</span>
+              </button>
             </div>
 
-            <SkillsGrid />
+            <SkillsGrid staticView={skillsStaticView} />
           </section>
 
           {/* SECTION 7: PHOTOS */}

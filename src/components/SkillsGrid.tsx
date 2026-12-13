@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Cpu, Globe, Award, Terminal, Code, Braces, Coffee, Database,
-  GitBranch, Zap, Server, Shield, Layers, HelpCircle, FileCode, CheckCircle, Flame,
-  ExternalLink, FileText
+  GitBranch, Zap, Server, Shield, Layers, FileCode, CheckCircle, Flame,
+  ExternalLink, FileText, X
 } from "lucide-react";
 import { SKILLS_DATA, CERTIFICATIONS } from "../data";
 import CertificateViewer from "./CertificateViewer";
@@ -475,22 +475,22 @@ const TECH_STACK: TechSkill[] = [
 // High contrast official/branded inline vector SVGs for tech stack
 const renderBrandLogo = (name: string, isHovered: boolean) => {
   const hoverClass = isHovered ? "scale-110 rotate-[6deg]" : "";
-  const baseClass = `w-7 h-7 sm:w-8 sm:h-8 transition-all duration-500 ${hoverClass}`;
+  const baseClass = `w-5 h-5 sm:w-6 sm:h-6 transition-all duration-300 ${hoverClass}`;
 
   switch (name) {
     case "C / C++":
       return (
-        <div className={`flex items-center space-x-1.5 transition-all duration-500 ${hoverClass}`}>
+        <div className={`flex items-center space-x-1 transition-all duration-300 ${hoverClass}`}>
           <img 
             src="https://cdn.jsdelivr.net/gh/abranhe/programming-languages-logos@master/src/c/c_128x128.png" 
             alt="C Logo" 
-            className="w-7 h-7 sm:w-8 sm:h-8 object-contain"
+            className="w-5 h-5 sm:w-6 sm:h-6 object-contain"
             referrerPolicy="no-referrer"
           />
           <img 
             src="https://cdn.jsdelivr.net/gh/abranhe/programming-languages-logos@master/src/cpp/cpp_128x128.png" 
             alt="C++ Logo" 
-            className="w-7 h-7 sm:w-8 sm:h-8 object-contain"
+            className="w-5 h-5 sm:w-6 sm:h-6 object-contain"
             referrerPolicy="no-referrer"
           />
         </div>
@@ -515,17 +515,17 @@ const renderBrandLogo = (name: string, isHovered: boolean) => {
       );
     case "JavaScript / TS":
       return (
-        <div className={`flex items-center space-x-1.5 transition-all duration-500 ${hoverClass}`}>
+        <div className={`flex items-center space-x-1 transition-all duration-300 ${hoverClass}`}>
           <img 
             src="https://cdn.jsdelivr.net/gh/abranhe/programming-languages-logos@master/src/javascript/javascript_128x128.png" 
             alt="JS Logo" 
-            className="w-7 h-7 sm:w-8 sm:h-8 object-contain"
+            className="w-5 h-5 sm:w-6 sm:h-6 object-contain"
             referrerPolicy="no-referrer"
           />
           <img 
             src="https://cdn.jsdelivr.net/gh/abranhe/programming-languages-logos@master/src/typescript/typescript_128x128.png" 
             alt="TS Logo" 
-            className="w-7 h-7 sm:w-8 sm:h-8 object-contain"
+            className="w-5 h-5 sm:w-6 sm:h-6 object-contain"
             referrerPolicy="no-referrer"
           />
         </div>
@@ -795,18 +795,176 @@ const renderBrandLogo = (name: string, isHovered: boolean) => {
   }
 };
 
-export default function SkillsGrid() {
+const getCategoryLabel = (category: TechSkill["category"]) => {
+  switch (category) {
+    case "languages":
+      return "Language";
+    case "web":
+      return "Web Stack";
+    case "systems":
+      return "Assembly";
+    case "pl":
+      return "PL Foundations";
+    default:
+      return "Tooling";
+  }
+};
+
+const MARQUEE_ROWS: {
+  id: string;
+  label: string;
+  direction: "left" | "right";
+  duration: string;
+  skillNames: string[];
+}[] = [
+  {
+    id: "languages-pl",
+    label: "Languages & PL Foundations",
+    direction: "left",
+    duration: "38s",
+    skillNames: [
+      "C / C++",
+      "Python",
+      "Java",
+      "Go",
+      "JavaScript / TS",
+      "MATLAB",
+      "R",
+      "Scheme",
+      "Standard ML (SML)",
+      "μSmalltalk",
+    ],
+  },
+  {
+    id: "web-databases",
+    label: "Web Stack & Databases",
+    direction: "right",
+    duration: "42s",
+    skillNames: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "FastAPI",
+      "Tailwind CSS",
+      "Firebase",
+      "MongoDB",
+      "SQL & Relational",
+      "MySQL",
+      "PostgreSQL",
+    ],
+  },
+  {
+    id: "systems-tooling-ai",
+    label: "Systems, Assembly, Tooling & AI Workflows",
+    direction: "left",
+    duration: "40s",
+    skillNames: [
+      "Assembly (UM)",
+      "Git & Versioning",
+      "CI/CD",
+      "Vite",
+      "Machine Learning",
+      "Tufts HPC",
+      "Claude Code",
+      "Antigravity",
+      "GitHub Copilot",
+      "Grok Bot",
+    ],
+  },
+];
+
+interface SkillsGridProps {
+  staticView?: boolean;
+}
+
+export default function SkillsGrid({ staticView = false }: SkillsGridProps) {
   const [activeTab, setActiveTab] = useState<"all" | "languages" | "web" | "systems" | "pl" | "tools" | "math_certs">("all");
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
+  const [focusedSkill, setFocusedSkill] = useState<string | null>(null);
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const [certViewerOpen, setCertViewerOpen] = useState(false);
+
+  const skillsByName = useMemo(() => {
+    const map = new Map<string, TechSkill>();
+    for (const skill of TECH_STACK) {
+      map.set(skill.name, skill);
+    }
+    return map;
+  }, []);
 
   // Filter skills based on tab
   const filteredSkills = TECH_STACK.filter(
     (skill) => activeTab === "all" || skill.category === activeTab
   );
 
+  const activeSkillName = hoveredSkill ?? focusedSkill ?? selectedSkill;
+  const activeSkillObj = activeSkillName ? skillsByName.get(activeSkillName) ?? null : null;
+
+  const renderSkillPill = (skill: TechSkill, isDuplicate = false) => {
+    const Icon = skill.icon;
+    const isSelected = selectedSkill === skill.name;
+    const isActive = !isDuplicate && (hoveredSkill === skill.name || focusedSkill === skill.name || isSelected);
+
+    return (
+      <button
+        key={isDuplicate ? `${skill.name}-dup` : skill.name}
+        type="button"
+        tabIndex={isDuplicate ? -1 : 0}
+        aria-hidden={isDuplicate || undefined}
+        aria-pressed={isDuplicate ? undefined : isSelected}
+        onPointerEnter={(e) => {
+          if (!isDuplicate && e.pointerType === "mouse") {
+            setHoveredSkill(skill.name);
+          }
+        }}
+        onPointerLeave={(e) => {
+          if (!isDuplicate && e.pointerType === "mouse") {
+            setHoveredSkill((prev) => (prev === skill.name ? null : prev));
+          }
+        }}
+        onFocus={() => {
+          if (!isDuplicate) setFocusedSkill(skill.name);
+        }}
+        onBlur={() => {
+          if (!isDuplicate) setFocusedSkill((prev) => (prev === skill.name ? null : prev));
+        }}
+        onClick={() => {
+          if (isDuplicate) return;
+          setSelectedSkill((prev) => (prev === skill.name ? null : skill.name));
+          setHoveredSkill(null);
+        }}
+        className={`group relative inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-cream-card border transition-all duration-200 cursor-pointer select-none shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-williams-purple dark:focus-visible:ring-williams-gold ${
+          isActive
+            ? "bg-cream-card-sub border-williams-purple/60 dark:border-williams-gold/60"
+            : "border-cream-border hover:border-cream-border-strong"
+        }`}
+        style={{
+          borderColor: isActive ? skill.color : undefined,
+          boxShadow: isActive ? `0 6px 18px -6px ${skill.color}55` : undefined,
+        }}
+      >
+        <span className="flex items-center justify-center shrink-0">
+          {renderBrandLogo(skill.name, isActive) || (
+            <Icon
+              className={`w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300 ${skill.accentClass} ${
+                isActive ? "rotate-[12deg] scale-110" : ""
+              }`}
+              style={{ color: skill.color }}
+            />
+          )}
+        </span>
+        <span className="font-mono text-xs sm:text-[13px] font-semibold text-charcoal tracking-tight whitespace-nowrap">
+          {skill.name}
+        </span>
+        <span className="font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-cream-card-sub border border-cream-border text-charcoal-light whitespace-nowrap">
+          {getCategoryLabel(skill.category)}
+        </span>
+      </button>
+    );
+  };
+
   return (
-    <div className="space-y-8" id="skills-grid-wrapper">
+    <div className="space-y-6" id="skills-grid-wrapper">
       
       {/* Interactive Tabs Menu */}
       <div className="flex flex-wrap items-center gap-2 bg-cream-card border border-cream-border p-2 rounded-2xl max-w-4xl shadow-md">
@@ -885,100 +1043,136 @@ export default function SkillsGrid() {
       <AnimatePresence mode="wait">
         {activeTab !== "math_certs" ? (
           <motion.div
-            key="grid"
-            initial={{ opacity: 0, y: 15 }}
+            key={activeTab === "all" ? (staticView ? "marquee-static" : "marquee") : `filtered-${activeTab}`}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.3 }}
-            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-5"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.25 }}
+            className="space-y-5"
           >
-            {filteredSkills.map((skill) => {
-              const Icon = skill.icon;
-              const isHovered = hoveredSkill === skill.name;
+            {activeTab === "all" ? (
+              <div className="space-y-4">
+                {MARQUEE_ROWS.map((row) => {
+                  const rowSkills = row.skillNames
+                    .map((name) => skillsByName.get(name))
+                    .filter((s): s is TechSkill => Boolean(s));
+                  const rowHasSelected = Boolean(
+                    selectedSkill && rowSkills.some((s) => s.name === selectedSkill)
+                  );
 
-              return (
-                <div
-                  key={skill.name}
-                  onMouseEnter={() => setHoveredSkill(skill.name)}
-                  onMouseLeave={() => setHoveredSkill(null)}
-                  className={`relative aspect-square bg-cream-card border-2 border-cream-border rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center text-center cursor-pointer overflow-hidden transition-all duration-300 shadow-lg ${skill.bgGlowClass}`}
-                  style={{
-                    boxShadow: isHovered 
-                      ? `0 15px 30px -10px ${skill.color}50` 
-                      : "none"
-                  }}
-                >
-                  {/* Subtle Background Glow Accent */}
-                  <div 
-                    className="absolute inset-0 opacity-0 transition-opacity duration-300 pointer-events-none"
-                    style={{
-                      opacity: isHovered ? 0.08 : 0,
-                      background: `radial-gradient(circle, ${skill.color} 0%, transparent 70%)`
-                    }}
-                  />
+                  return (
+                    <div key={row.id} className="space-y-2">
+                      <div className="flex items-center justify-between px-1">
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-charcoal-light font-semibold">
+                          {row.label}
+                        </span>
+                        <span className="font-mono text-[10px] text-charcoal-light/60">
+                          {rowSkills.length} skills
+                        </span>
+                      </div>
 
-                  <div className="flex flex-col items-center justify-center space-y-3 z-10 w-full h-full">
-                    {/* Icon framed inside a subtle colored outline */}
-                    <div 
-                      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center transition-all duration-300 border ${
-                        isHovered 
-                          ? "bg-cream-card-sub scale-110" 
-                          : "bg-cream-card-sub/20"
-                      }`}
-                      style={{
-                        borderColor: isHovered ? skill.color : "var(--color-cream-border)",
-                        boxShadow: isHovered ? `inset 0 0 10px ${skill.color}30` : "none"
-                      }}
+                      {staticView ? (
+                        <div className="flex flex-wrap gap-2.5">
+                          {rowSkills.map((skill) => renderSkillPill(skill))}
+                        </div>
+                      ) : (
+                        <div
+                          className="skills-marquee-row skills-marquee-mask overflow-hidden py-1"
+                          data-paused={rowHasSelected ? "true" : "false"}
+                        >
+                          <div
+                            className={`skills-marquee-track ${
+                              row.direction === "left"
+                                ? "skills-marquee-track-left"
+                                : "skills-marquee-track-right"
+                            }`}
+                            style={{ "--marquee-duration": row.duration } as React.CSSProperties}
+                          >
+                            <div className="skills-marquee-group flex items-center gap-3 pr-3">
+                              {rowSkills.map((skill) => renderSkillPill(skill, false))}
+                            </div>
+                            <div
+                              className="skills-marquee-group skills-marquee-duplicate flex items-center gap-3 pr-3"
+                              aria-hidden="true"
+                            >
+                              {rowSkills.map((skill) => renderSkillPill(skill, true))}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="flex flex-wrap justify-center gap-3 py-2">
+                {filteredSkills.map((skill) => renderSkillPill(skill))}
+              </div>
+            )}
+
+            {/* Inline Skill Inspector Detail Bar */}
+            <div
+              className="bg-cream-card border border-cream-border rounded-2xl px-4 py-3.5 shadow-sm transition-all duration-200 min-h-[76px] flex items-center"
+              aria-live="polite"
+            >
+              {activeSkillObj ? (
+                <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-start sm:items-center gap-3 min-w-0">
+                    <div
+                      className="w-10 h-10 rounded-xl bg-cream-card-sub border flex items-center justify-center shrink-0"
+                      style={{ borderColor: activeSkillObj.color }}
                     >
-                      {renderBrandLogo(skill.name, isHovered) || (
-                        <Icon 
-                          className={`w-6 h-6 sm:w-7 sm:h-7 transition-all duration-500 ${skill.accentClass} ${
-                            isHovered ? "rotate-[12deg] scale-110" : ""
-                          }`} 
-                          style={{ color: skill.color }}
+                      {renderBrandLogo(activeSkillObj.name, true) || (
+                        <activeSkillObj.icon
+                          className={`w-5 h-5 ${activeSkillObj.accentClass}`}
+                          style={{ color: activeSkillObj.color }}
                         />
                       )}
                     </div>
-
-                    {/* Skill Label */}
-                    <div className="space-y-0.5">
-                      <span className="font-mono text-xs sm:text-sm font-semibold text-charcoal tracking-tight block">
-                        {skill.name}
-                      </span>
-                      <span className="font-mono text-[9px] text-charcoal-light uppercase tracking-wider block">
-                        {skill.category === "languages"
-                          ? "Language"
-                          : skill.category === "web"
-                          ? "Web Stack"
-                          : skill.category === "systems"
-                          ? "Assembly"
-                          : skill.category === "pl"
-                          ? "PL Foundations"
-                          : "Tooling"}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Expandable descriptive overlay */}
-                  <div 
-                    className={`absolute inset-0 bg-cream-card p-4 flex flex-col justify-between text-left transition-all duration-300 select-none z-20 ${
-                      isHovered ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
-                    }`}
-                  >
-                    <div className="space-y-1">
-                      <span className="font-mono text-xs font-bold text-charcoal block truncate">{skill.name}</span>
-                      <p className="text-[10px] text-charcoal-light leading-normal line-clamp-4">
-                        {skill.description}
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-sm font-bold text-charcoal">
+                          {activeSkillObj.name}
+                        </span>
+                        <span className="font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-cream-card-sub border border-cream-border text-charcoal-light">
+                          {getCategoryLabel(activeSkillObj.category)}
+                        </span>
+                      </div>
+                      <p className="text-xs text-charcoal-light leading-relaxed">
+                        {activeSkillObj.description}
                       </p>
                     </div>
-                    <div className="flex items-center justify-between border-t border-cream-border pt-2 text-[9px] font-mono">
-                      <span className="text-charcoal-light uppercase">Class: <span className="text-williams-purple dark:text-williams-gold font-bold">{skill.level}</span></span>
-                      <span className="text-charcoal-light">{skill.years}</span>
+                  </div>
+
+                  <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 border-t sm:border-t-0 border-cream-border pt-2 sm:pt-0">
+                    <div className="flex items-center gap-3 font-mono text-[11px]">
+                      <span className="text-charcoal-light uppercase">
+                        Class:{" "}
+                        <span className="text-williams-purple dark:text-williams-gold font-bold">
+                          {activeSkillObj.level}
+                        </span>
+                      </span>
+                      <span className="text-charcoal-light">•</span>
+                      <span className="text-charcoal font-medium">{activeSkillObj.years}</span>
                     </div>
+                    {selectedSkill === activeSkillObj.name && (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedSkill(null)}
+                        aria-label="Clear selected skill"
+                        className="p-1 rounded-lg text-charcoal-light hover:text-charcoal hover:bg-cream-card-sub transition-colors cursor-pointer"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                   </div>
                 </div>
-              );
-            })}
+              ) : (
+                <p className="font-mono text-xs text-charcoal-light/80 w-full text-center">
+                  Hover, focus, or tap any skill pill to inspect proficiency class, experience, and usage details.
+                </p>
+              )}
+            </div>
           </motion.div>
         ) : (
           <motion.div

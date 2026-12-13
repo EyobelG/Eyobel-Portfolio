@@ -374,3 +374,68 @@ button:not(.no-3d):disabled {
     animation: none;
   }
 }
+
+/* Skills Section 06 Multi-Row Infinite Marquee */
+@keyframes skills-marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes skills-marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.skills-marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+
+.skills-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.skills-marquee-track-left {
+  animation: skills-marquee-left var(--marquee-duration, 40s) linear infinite;
+}
+
+.skills-marquee-track-right {
+  animation: skills-marquee-right var(--marquee-duration, 42s) linear infinite;
+}
+
+.skills-marquee-row:hover .skills-marquee-track,
+.skills-marquee-row:focus-within .skills-marquee-track,
+.skills-marquee-row[data-paused="true"] .skills-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .skills-marquee-track {
+    animation: none !important;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.75rem;
+  }
+  .skills-marquee-group {
+    flex-wrap: wrap;
+    padding-right: 0 !important;
+  }
+  .skills-marquee-duplicate {
+    display: none !important;
+  }
+}
