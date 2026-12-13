@@ -45,6 +45,7 @@ import InteractivePortrait from "./components/InteractivePortrait";
 import OriginSection, { FlightRoute } from "./components/OriginSection";
 import FlowFieldBackground from "./components/FlowFieldBackground";
 import AccentPicker from "./components/AccentPicker";
+import BackgroundTexture from "./components/BackgroundTexture";
 import CommandPalette from "./components/CommandPalette";
 
 const HeroPolyhedronMesh = React.lazy(() => import("./components/three/HeroPolyhedronMesh"));
@@ -148,7 +149,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-cream-bg flex flex-col lg:flex-row relative">
+    <div className="min-h-screen flex flex-col lg:flex-row relative">
+      <BackgroundTexture />
       <ScrollProgressBar />
       {/* MOBILE MENU HEADER */}
       <header className="lg:hidden sticky top-0 z-40 bg-zinc-100/70 dark:bg-zinc-950/75 backdrop-blur-xl text-charcoal px-5 py-4 flex items-center justify-between border-b border-cream-border shadow-md">
@@ -180,7 +182,7 @@ export default function App() {
           >
             <Search className="w-4 h-4 text-williams-gold" />
           </button>
-          <AccentPicker />
+          <AccentPicker placement="bottom" />
           <button
             id="btn-mobile-theme-toggle"
             onClick={() => setIsDarkMode(!isDarkMode)}

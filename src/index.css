@@ -439,3 +439,157 @@ button:not(.no-3d):disabled {
     display: none !important;
   }
 }
+
+/* ---------------- Background Texture Layers ---------------- */
+.bg-texture-layer {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+/* 1. Fine SVG Film Grain (Matte Paper) */
+[data-texture="grain"] .bg-texture-grain {
+  display: block;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+}
+
+.light-theme[data-texture="grain"] .bg-texture-grain {
+  opacity: 0.03;
+  mix-blend-mode: soft-light;
+}
+
+/* 2. Engineering Dot Matrix / Blueprint Grid */
+[data-texture="grid"] .bg-texture-grid {
+  display: block;
+  background-image: radial-gradient(circle, var(--williams-purple-light) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.09;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+}
+
+.light-theme[data-texture="grid"] .bg-texture-grid {
+  background-image: radial-gradient(circle, var(--williams-purple) 1px, transparent 1px);
+  opacity: 0.075;
+}
+
+/* 3. Topographic Contour Lines (Addis Ababa / Medford) */
+[data-texture="topo"] .bg-texture-topo {
+  display: block;
+  color: var(--williams-purple-light);
+  opacity: 0.06;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+  mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+}
+
+.light-theme[data-texture="topo"] .bg-texture-topo {
+  color: var(--williams-purple);
+  opacity: 0.05;
+}
+
+/* 4. Muted Mesh Gradient + Grain */
+@keyframes mesh-drift-1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+  }
+}
+
+@keyframes mesh-drift-2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5%, 4%, 0) scale(1.05);
+  }
+}
+
+@keyframes mesh-drift-3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.07);
+  }
+}
+
+[data-texture="mesh"] .bg-texture-mesh {
+  display: block;
+}
+
+.bg-mesh-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(100px);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.bg-mesh-orb-1 {
+  top: -14%;
+  left: -8%;
+  width: 58vw;
+  height: 58vw;
+  max-width: 780px;
+  max-height: 780px;
+  background: radial-gradient(circle, var(--williams-purple-dark) 0%, transparent 70%);
+  opacity: 0.32;
+  animation: mesh-drift-1 28s ease-in-out infinite;
+}
+
+.bg-mesh-orb-2 {
+  top: 22%;
+  right: -12%;
+  width: 50vw;
+  height: 50vw;
+  max-width: 680px;
+  max-height: 680px;
+  background: radial-gradient(circle, var(--williams-gold) 0%, transparent 70%);
+  opacity: 0.11;
+  animation: mesh-drift-2 32s ease-in-out infinite;
+}
+
+.bg-mesh-orb-3 {
+  bottom: -16%;
+  left: 20%;
+  width: 54vw;
+  height: 54vw;
+  max-width: 720px;
+  max-height: 720px;
+  background: radial-gradient(circle, var(--williams-purple) 0%, transparent 70%);
+  opacity: 0.16;
+  animation: mesh-drift-3 34s ease-in-out infinite;
+}
+
+.light-theme .bg-mesh-orb-1 {
+  opacity: 0.10;
+}
+
+.light-theme .bg-mesh-orb-2 {
+  opacity: 0.08;
+}
+
+.light-theme .bg-mesh-orb-3 {
+  opacity: 0.07;
+}
+
+.bg-mesh-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-mesh-orb {
+    animation: none !important;
+  }
+}
