@@ -588,8 +588,26 @@ button:not(.no-3d):disabled {
   pointer-events: none;
 }
 
+@keyframes gh-wave-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.gh-cell-animate {
+  animation: gh-wave-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bg-mesh-orb {
+    animation: none !important;
+  }
+  .gh-cell-animate {
     animation: none !important;
   }
 }

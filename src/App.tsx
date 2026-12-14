@@ -37,6 +37,8 @@ import { Typewriter, ScrambleText, BlurWords, ShinyText } from "./components/Tex
 import MathLab from "./components/MathLab";
 import ProjectGrid from "./components/ProjectGrid";
 import OpenSourceSection from "./components/OpenSourceSection";
+import GitHubGraph from "./components/GitHubGraph";
+import VisitorDistance from "./components/VisitorDistance";
 import ArchitectureDiagrams from "./components/ArchitectureDiagrams";
 import PublicationsSection from "./components/PublicationsSection";
 import ExperienceTimeline from "./components/ExperienceTimeline";
@@ -284,6 +286,7 @@ export default function App() {
                 <MapPin className="w-3.5 h-3.5 text-tufts-blue-light" />
                 <span>Medford, MA, USA</span>
               </div>
+              <VisitorDistance />
             </div>
             <button
               type="button"
@@ -638,6 +641,7 @@ export default function App() {
               </div>
             </div>
 
+            <GitHubGraph />
             <OpenSourceSection />
           </section>
 
