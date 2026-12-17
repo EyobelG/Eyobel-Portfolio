@@ -40,7 +40,10 @@ export const PORTFOLIO_KNOWLEDGE_BASE = `### Eyobel's Verified Master CV & Profe
     Built text-classification ML pipelines over Project Gutenberg passages. Mitigated author-repetition data leakage via 5-fold and 10-fold author-grouped CV. Fine-tuned deberta-v3-large on Tufts HPC GPU nodes (lr 4e-6), achieving 0.792 CV AUROC and 0.7726 test AUROC - top 3 of the entire class on the Gradescope leaderboard.
 
   Skin Lesion Malignancy Classification (Tufts CS 135 Project B):
-    Built binary classifier over PAD-UFES-20 clinical + dermoscopic images (1,515 patients, 256x256 RGB + 8 clinical features) using Random Forest and XGBoost, achieving 0.957 test AUROC, 0.904 balanced accuracy, and 0.948 F1 on Gradescope.
+    Built multimodal binary classifier (malignant/precancerous vs. benign skin lesions) over PAD-UFES-20 smartphone images + clinical metadata (1,515 training / 380 test instances, 256x256 RGB + 8 clinical features, patient-disjoint splits).
+    Problem 1: 8 engineered color/shape features + clinical metadata with patient-grouped Random Forest (max_depth=8), achieving 0.920 test AUROC (0.836 balanced accuracy, 0.911 F1).
+    Problem 2: 19-member multimodal ensemble combining 17 fine-tuned CNN/ViT backbones under the 10M-parameter cap (EdgeNeXt-Small, EfficientViT-B1, ConvNeXt-Pico, DenseNet-121, RepVGG, LeViT-128, EVA02-Tiny, etc. with metadata fusion heads), a 5-model sub-ensemble, and XGBoost, trained with 5-fold patient-grouped label-and-age-stratified CV, multi-seed averaging, TTA, and per-age-group Dirichlet + hill-climbing blend weights.
+    Achieved 0.9913 test AUROC (0.9358 balanced accuracy, 0.9636 F1; 0.9885 pooled OOF min-group AUROC) — top 3 of the entire class on the Gradescope leaderboard (scored by minimum AUROC across Young, Adult, and Senior age groups).
 
   CodePath AI 201 Projects (4 projects):
     The Unofficial Guide (RAG System): Markdown-header-aware RAG over a 14-guide travel corpus with validated relevance cutoff (0.452 in-corpus vs. 0.754 out-of-scope) and hybrid search tuning.
@@ -111,7 +114,7 @@ export const PORTFOLIO_KNOWLEDGE_BASE = `### Eyobel's Verified Master CV & Profe
   Programming Languages: C/C++, Go, Java, Python, JavaScript, PHP, R, SQL, HTML/CSS, MATLAB, Standard ML (SML), Assembly Language, Systems Programming.
   iOS / Mobile: Swift, SwiftUI, Firebase (Firestore/Auth/Storage), XCTest.
   Web Development: React, TypeScript, Node.js, FastAPI, jQuery, Vite, AJAX, JSON, REST APIs, PostgreSQL, PostGIS, MongoDB, NoSQL, Heroku, Render, Docker, Next.js, Tailwind CSS, Supabase, Row-Level Security, Vercel, Vitest, Brevo.
-  Data Science, ML & Quant: Pandas, NumPy, Scikit-Learn, PyTorch, Mathematica, SageMath, Computational Linear Algebra, Regression, Time-Series, Modern Portfolio Theory, Black-Litterman, VaR/CVaR, Backtesting, PyPortfolioOpt, empyrical, yfinance.
+  Data Science, ML & Quant: Pandas, NumPy, Scikit-Learn, PyTorch, XGBoost, Model Evals (AUROC, subgroup fairness, error analysis), Multimodal ML, Computer Vision (CNNs, ViT), Feature Engineering, Model Ensembling, StratifiedGroupKFold Cross-Validation, Hyperparameter Tuning, Imbalanced Data Handling, Mathematica, SageMath, Computational Linear Algebra, Regression, Time-Series, Modern Portfolio Theory, Black-Litterman, VaR/CVaR, Backtesting, PyPortfolioOpt, empyrical, yfinance.
   Tools & AI: Git, gRPC, Protocol Buffers, GitHub Actions CI/CD, Unit & Differential Testing, Tufts HPC GPU nodes, RAG, LLM Agent Workflows, Model Context Protocol (MCP).
   Certifications (19 verified): HackerRank (Go Intermediate, SQL Advanced, Frontend Developer React, REST API Intermediate, C# Basic, Software Engineer); Anthropic (MCP Advanced Topics, Intro to MCP, AI Fluency for Builders, AI Fluency for Students, Intro to Agent Skills); OpenAI Academy (Applied AI Foundations, Agents and Workflows); Microsoft (Copilot Studio Agents); LinkedIn Learning (Generative LLM from Scratch); Codecademy (C Pointers & Memory, C++); CITI RCR; CodePath Advanced TIP.
   Spoken Languages: English (Full), Amharic (Full), French (Introductory).

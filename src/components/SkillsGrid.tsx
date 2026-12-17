@@ -262,7 +262,7 @@ const TECH_STACK: TechSkill[] = [
     description: "Version controls, branch rebasing, and professional team repository structures.",
   },
   {
-    name: "CI/CD",
+    name: "GitHub Actions",
     category: "tools",
     icon: CheckCircle,
     color: "#2088FF",
@@ -270,7 +270,7 @@ const TECH_STACK: TechSkill[] = [
     bgGlowClass: "hover:border-[#2088ff]/50 hover:shadow-[#2088ff]/20",
     level: "Intermediate",
     years: "2026",
-    description: "GitHub Actions pipeline running pytest and typecheck builds on every push and pull request, with auto-deploy to Render and Vercel.",
+    description: "CI/CD workflows running pytest, XCTest, and typecheck builds on every push and pull request, with auto-deploy to Render and Vercel.",
   },
   {
     name: "Vite",
@@ -403,6 +403,61 @@ const TECH_STACK: TechSkill[] = [
     level: "Proficient",
     years: "2+ Years",
     description: "Supervised learning, model evaluation, and Scikit-Learn pipelines for numerical and classification tasks.",
+  },
+  {
+    name: "PyTorch",
+    category: "tools",
+    icon: Flame,
+    color: "#EE4C2C",
+    accentClass: "text-[#ee4c2c]",
+    bgGlowClass: "hover:border-[#ee4c2c]/50 hover:shadow-[#ee4c2c]/20",
+    level: "Proficient",
+    years: "2026",
+    description: "End-to-end fine-tuning of DeBERTa-v3-large, DistilBERT, and 17 CNN/ViT backbones with metadata fusion heads and test-time augmentation.",
+  },
+  {
+    name: "XGBoost",
+    category: "tools",
+    icon: Zap,
+    color: "#189FDD",
+    accentClass: "text-[#189fdd]",
+    bgGlowClass: "hover:border-[#189fdd]/50 hover:shadow-[#189fdd]/20",
+    level: "Proficient",
+    years: "2026",
+    description: "Gradient-boosted decision trees integrated into a 19-member multimodal skin-lesion ensemble (0.9913 test AUROC).",
+  },
+  {
+    name: "Model Evals",
+    category: "tools",
+    icon: CheckCircle,
+    color: "#10B981",
+    accentClass: "text-[#10b981]",
+    bgGlowClass: "hover:border-[#10b981]/50 hover:shadow-[#10b981]/20",
+    level: "Proficient",
+    years: "2026",
+    description: "AUROC, minimum age-group AUROC fairness checks, balanced accuracy, F1, confusion-matrix error analysis, and retrieval relevance cutoffs.",
+  },
+  {
+    name: "Multimodal ML",
+    category: "tools",
+    icon: Layers,
+    color: "#A855F7",
+    accentClass: "text-[#a855f7]",
+    bgGlowClass: "hover:border-[#a855f7]/50 hover:shadow-[#a855f7]/20",
+    level: "Proficient",
+    years: "2026",
+    description: "Fusing 256x256 RGB image backbones with clinical tabular features, StratifiedGroupKFold CV, and Dirichlet + hill-climbing ensembling.",
+  },
+  {
+    name: "Computer Vision",
+    category: "tools",
+    icon: Cpu,
+    color: "#EC4899",
+    accentClass: "text-[#ec4899]",
+    bgGlowClass: "hover:border-[#ec4899]/50 hover:shadow-[#ec4899]/20",
+    level: "Proficient",
+    years: "2026",
+    description: "Color/shape feature engineering, data augmentation, test-time augmentation, and CNN/ViT fine-tuning under a 10M-parameter cap.",
   },
   {
     name: "Tufts HPC",
@@ -673,14 +728,56 @@ const renderBrandLogo = (name: string, isHovered: boolean) => {
           referrerPolicy="no-referrer"
         />
       );
-    case "CI/CD":
+    case "GitHub Actions":
       return (
         <img 
           src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg"
-          alt="CI/CD (GitHub Actions) Logo"
+          alt="GitHub Actions Logo"
           className={`${baseClass} object-contain`}
           referrerPolicy="no-referrer"
         />
+      );
+    case "PyTorch":
+      return (
+        <img
+          src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg"
+          alt="PyTorch Logo"
+          className={`${baseClass} object-contain`}
+          referrerPolicy="no-referrer"
+        />
+      );
+    case "XGBoost":
+      return (
+        <img
+          src="/logos/xgboost.png"
+          alt="XGBoost Logo"
+          className={`w-7 h-5 sm:w-8 sm:h-6 object-contain transition-all duration-300 ${hoverClass}`}
+        />
+      );
+    case "Model Evals":
+      return (
+        <svg viewBox="0 0 24 24" className={baseClass} fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2.5" y="3" width="19" height="18" rx="4" stroke="#10B981" strokeWidth="2" fill="#10B981" fillOpacity="0.12" />
+          <path d="M6.5 15.5L10 12L12.5 14L17.5 8.5" stroke="#10B981" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="17.5" cy="8.5" r="1.5" fill="#10B981" />
+        </svg>
+      );
+    case "Multimodal ML":
+      return (
+        <svg viewBox="0 0 24 24" className={baseClass} fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2.5" y="4" width="10.5" height="10.5" rx="2.5" stroke="#A855F7" strokeWidth="1.9" fill="#A855F7" fillOpacity="0.14" />
+          <rect x="11" y="9.5" width="10.5" height="10.5" rx="2.5" stroke="#C084FC" strokeWidth="1.9" fill="#A855F7" fillOpacity="0.2" />
+          <circle cx="7.75" cy="9.25" r="1.6" fill="#A855F7" />
+          <path d="M14 14.75H18.5" stroke="#A855F7" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+    case "Computer Vision":
+      return (
+        <svg viewBox="0 0 24 24" className={baseClass} fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke="#EC4899" strokeWidth="2" strokeLinecap="round" />
+          <path d="M6.5 12s2.2-3.5 5.5-3.5S17.5 12 17.5 12s-2.2 3.5-5.5 3.5S6.5 12 6.5 12Z" stroke="#EC4899" strokeWidth="1.8" fill="#EC4899" fillOpacity="0.14" />
+          <circle cx="12" cy="12" r="1.6" fill="#EC4899" />
+        </svg>
       );
     case "Vite":
       return (
@@ -861,9 +958,14 @@ const MARQUEE_ROWS: {
     skillNames: [
       "Assembly (UM)",
       "Git & Versioning",
-      "CI/CD",
+      "GitHub Actions",
       "Vite",
       "Machine Learning",
+      "PyTorch",
+      "XGBoost",
+      "Model Evals",
+      "Multimodal ML",
+      "Computer Vision",
       "Tufts HPC",
       "Claude Code",
       "Antigravity",

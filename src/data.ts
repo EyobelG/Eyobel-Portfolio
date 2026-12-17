@@ -218,15 +218,17 @@ export const PROJECTS_DATA: Project[] = [
     id: "proj-cs135-b",
     title: "Skin Lesion Malignancy Classification | Tufts CS 135 (Project B)",
     category: "Machine Learning",
-    tags: ["Machine Learning", "Computer Vision", "XGBoost", "Random Forest"],
-    description: "Built a binary classifier (malignant vs. benign skin lesion) over the PAD-UFES-20 clinical and dermoscopic image dataset (1,515 patients, 256×256 RGB images plus 8 clinical features).",
+    tags: ["Machine Learning", "Computer Vision", "PyTorch", "Deep Learning", "XGBoost", "Random Forest"],
+    description: "Built a multimodal binary classifier (malignant/precancerous vs. benign skin lesions) over the PAD-UFES-20 smartphone image and clinical dataset (1,515 training / 380 test instances; 256×256 RGB images plus 8 clinical features, patient-disjoint splits).",
     details: [
-      "Engineered image features combined with clinical metadata and tuned a Random Forest via cross-validated hyperparameter search.",
-      "Combined engineered image features with an XGBoost classifier, achieving test AUROC 0.957, balanced accuracy 0.904, and F1 0.948 on the Gradescope leaderboard (scored by minimum AUROC across age groups)."
+      "Problem 1: Engineered 8 color and shape lesion features combined with clinical metadata and tuned a patient-grouped Random Forest (max_depth=8), achieving 0.920 test AUROC (0.836 balanced accuracy, 0.911 F1).",
+      "Problem 2: Built a 19-member multimodal ensemble combining 17 end-to-end fine-tuned CNN/ViT backbones under the 10M-parameter cap (including EdgeNeXt-Small, EfficientViT-B1, ConvNeXt-Pico, DenseNet-121, RepVGG, LeViT-128, and EVA02-Tiny with metadata fusion heads), a 5-model sub-ensemble, and XGBoost.",
+      "Trained with 5-fold patient-grouped, label-and-age-stratified CV (StratifiedGroupKFold), multi-seed averaging, and test-time augmentation, then optimized per-age-group blend weights via Dirichlet sampling and coordinate-wise hill-climbing.",
+      "Achieved 0.9913 test AUROC (0.9358 balanced accuracy, 0.9636 F1; 0.9885 pooled OOF min-group AUROC) — ranking in the top 3 of the entire class on the Gradescope leaderboard (scored as the minimum AUROC across Young, Adult, and Senior age groups)."
     ],
-    tech: ["Python", "XGBoost", "Random Forest", "scikit-learn", "Image Processing"],
-    metricBadge: "0.957 Test AUROC",
-    impact: "Achieved 0.957 test AUROC, 0.904 balanced accuracy, and 0.948 F1 while guarding against age-skewed performance."
+    tech: ["Python", "PyTorch", "timm", "XGBoost", "Random Forest", "scikit-learn", "Computer Vision"],
+    metricBadge: "Top 3 · 0.9913 AUROC",
+    impact: "Ranked in the top 3 of the entire class on the Gradescope leaderboard with a 0.9913 test AUROC (0.9358 balanced accuracy, 0.9636 F1) while guarding against age-skewed performance across Young, Adult, and Senior subgroups."
   },
   {
     id: "proj-quantfolio",
@@ -816,7 +818,17 @@ export const SKILLS_DATA = {
     "Differential Equations",
     "Data Visualization (D3.js)",
     "Machine Learning",
+    "PyTorch",
     "Scikit-Learn",
+    "XGBoost",
+    "Model Evals (AUROC, Subgroup Fairness, Error Analysis)",
+    "Multimodal ML",
+    "Computer Vision (CNNs, ViT)",
+    "Feature Engineering",
+    "Model Ensembling",
+    "Cross-Validation (StratifiedGroupKFold)",
+    "Hyperparameter Tuning",
+    "Imbalanced Data Handling",
     "LaTeX",
     "Algorithm Design"
   ],
