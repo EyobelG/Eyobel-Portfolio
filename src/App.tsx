@@ -544,7 +544,7 @@ export default function App() {
                       onClick={() => scrollToSection("opensource")}
                       className="text-left text-sm font-mono font-semibold text-emerald-600 dark:text-emerald-300 hover:underline cursor-pointer"
                     >
-                      4 Merged PRs (career-ops, Apache Comet)
+                      5 Merged PRs (career-ops, Apache Comet)
                     </button>
                   </div>
                   <div>

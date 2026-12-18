@@ -84,7 +84,7 @@ export const PORTFOLIO_KNOWLEDGE_BASE = `### Eyobel's Verified Master CV & Profe
     Additional systems coursework: Locality (CPU-cache-optimized image processing), files4pix (binary image recovery), iii, Metro Simulator, Typewriter, UMASM (macro-assembly RPN calculator & recursive factorial).
 
 4. OPEN SOURCE CONTRIBUTIONS:
-  career-ops (career-ops-hq/career-ops): 3 merged PRs - PR #7929 (new ideas mode wired across mode router and 5 plugin copies with tests), PR #7957 (Certifications section mapping & auto-creation in add-entry.mjs with tests), PR #7608 (incremental Playwright scan flushing & sweep-state isolation in scan-interamt.mjs with regression tests).
+  career-ops (career-ops-hq/career-ops): 4 merged PRs - PR #9383 (opt-in colored ASCII-art terminal card layout example in modes/_custom.template.md, closing #9382), PR #7929 (new ideas mode wired across mode router and 5 plugin copies with tests), PR #7957 (Certifications section mapping & auto-creation in add-entry.mjs with tests), PR #7608 (incremental Playwright scan flushing & sweep-state isolation in scan-interamt.mjs with regression tests).
   Model Context Protocol servers (modelcontextprotocol/servers): Issue #5693 - identified O(N*M + M^2) scans across 6 KnowledgeGraphManager write methods on the official memory MCP server with a 79x speedup benchmark (329.71ms vs. 4.17ms), closed as completed and merged into v2.7.0 via PR #5724.
   Apache DataFusion Comet (apache/datafusion-comet): PR #7154 - merged refactor unifying duplicated ASCII/Unicode banded-Levenshtein logic while preserving the ASCII fast path.
   New Scheme Cookbook (schemedoc/cookbook): PRs #79 and #78 - merged linear single-pass string-split rewrite and 4 recipe bug fixes.

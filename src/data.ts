@@ -958,6 +958,31 @@ export const CERTIFICATIONS: Certification[] = [
 
 export const OPEN_SOURCE_DATA: import("./types").OpenSourceContribution[] = [
   {
+    id: "career-ops-terminal-card-example",
+    project: "career-ops",
+    repo: "career-ops-hq/career-ops",
+    repoUrl: "https://github.com/career-ops-hq/career-ops",
+    siteUrl: "https://career-ops.org/",
+    logo: "/logos/career-ops.svg",
+    date: "Dec 2026",
+    stack: ["Markdown", "CLI UX"],
+    highlight: "Opt-In Colored ASCII-Art Terminal Card Layout Example",
+    summary:
+      "Added an opt-in, commented terminal job-list card formatting example to modes/_custom.template.md under Output Preferences, featuring an 80-column color-striped CAREER-OPS ASCII-art banner, card borders, 4-color match tiers, and progress meters so job listings stay readable in 80-120 column terminals without wide-table wrapping.",
+    details: [
+      "Designed the template so numeric scores only appear when an A-F evaluation exists, and tier/meter indicators are omitted for URL-only pending listings.",
+      "Opened issue #9382 and shipped as a non-breaking user-layer template example without altering system scoring or output defaults."
+    ],
+    prs: [
+      {
+        number: "#9383",
+        title: "docs(custom): add colored ASCII-art terminal card example",
+        url: "https://github.com/career-ops-hq/career-ops/pull/9383",
+        mergedDate: "Dec 18, 2026"
+      }
+    ]
+  },
+  {
     id: "career-ops-ideas-mode",
     project: "career-ops",
     repo: "career-ops-hq/career-ops",
