@@ -220,7 +220,7 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: "proj-cs135",
-    title: "Reading-Level Difficulty Classification | Tufts CS 135 (Project A)",
+    title: "Reading-Level Difficulty Classification",
     category: "Machine Learning",
     tags: ["Machine Learning", "NLP", "Python", "Transformers", "DeBERTa", "PyTorch"],
     description: "Built an advanced text-classification machine learning pipeline to assess reading difficulty (lower-level vs. upper-level) across thousands of Project Gutenberg passages.",
@@ -235,7 +235,7 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: "proj-cs135-b",
-    title: "Skin Lesion Malignancy Classification | Tufts CS 135 (Project B)",
+    title: "Skin Lesion Malignancy Classification",
     category: "Machine Learning",
     tags: ["Machine Learning", "Computer Vision", "PyTorch", "Deep Learning", "XGBoost", "Random Forest"],
     description: "Built a multimodal binary classifier (malignant/precancerous vs. benign skin lesions) over the PAD-UFES-20 smartphone image and clinical dataset (1,515 training / 380 test instances; 256×256 RGB images plus 8 clinical features, patient-disjoint splits).",
