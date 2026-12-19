@@ -170,6 +170,25 @@ export const PUBLICATIONS_DATA: Publication[] = [
 
 export const PROJECTS_DATA: Project[] = [
   {
+    id: "proj-multimodal-affect",
+    title: "Multimodal Affect & Mental-Health Sensing Studio",
+    category: "Machine Learning",
+    metricBadge: "0.987 AUROC · ECE 0.020",
+    tags: ["Multimodal ML", "Gemini Live API", "Calibration (ECE)", "Zero-Leakage CV"],
+    description:
+      "Built and deployed a leakage-free multimodal affect and mental-health sensing research platform combining text (DeBERTa-v3 / TF-IDF) and audio (wav2vec2 / Whisper) encoders via XGBoost late fusion and a JointFusionMLP, paired with a live Gemini Live voice-and-tone WebSocket studio.",
+    details: [
+      "Enforces speaker-disjoint StratifiedGroupKFold / GroupKFold splits with explicit train/validation overlap assertions (assert_no_group_leakage) alongside Macro-F1, OvR AUROC, and Expected Calibration Error (ECE) evaluation.",
+      "Trained and post-hoc temperature-calibrated a dair-ai/emotion model (16,000 train / 2,000 val), achieving 86.6% accuracy, 0.819 Macro-F1, and 0.987 OvR AUROC while reducing ECE by 10x (0.207 to 0.020).",
+      "Integrated the Gemini Live API (gemini-2.5-flash-native-audio-latest) over FastAPI WebSockets for multi-turn voice-and-tone sessions with real-time 16kHz PCM prosody telemetry (RMS dB, energy variance, ZCR) and modality-disagreement gating.",
+      "Includes a longitudinal personal baseline tracker (within-person z-score, zero raw audio stored), a 6x6 validation confusion matrix heatmap, and an interactive CV ablation runner."
+    ],
+    tech: ["Python", "PyTorch", "Hugging Face Transformers", "XGBoost", "scikit-learn", "FastAPI", "WebSockets", "Gemini Live API"],
+    github: "https://github.com/EyobelG/multimodal-affect-sensing",
+    liveUrl: "https://multimodal-affect-sensing.onrender.com/",
+    impact: "Pairs strict speaker-disjoint validation and 10x ECE calibration improvement with a live voice-and-tone research interface for non-diagnostic affect benchmarking."
+  },
+  {
     id: "proj-paperwork-navigator",
     title: "Paperwork Navigator",
     category: "Web Apps",

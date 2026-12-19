@@ -31,6 +31,11 @@ export const PORTFOLIO_KNOWLEDGE_BASE = `### Eyobel's Verified Master CV & Profe
     Mathematics Achievement Award, High School Valedictorian, one of the Top 10 National Exam scores in Ethiopia (Jun 2016).
 
 3. KEY PROJECTS:
+  Multimodal Affect & Mental-Health Sensing Studio:
+    Leakage-free multimodal affect and mental-health sensing research platform (FastAPI, PyTorch, Hugging Face Transformers, XGBoost, scikit-learn) fusing text (DeBERTa-v3 / TF-IDF) and audio (wav2vec2 / Whisper) via XGBoost late fusion and a JointFusionMLP.
+    Enforces speaker-disjoint StratifiedGroupKFold/GroupKFold splits (assert_no_group_leakage) and temperature-calibrated dair-ai/emotion predictions (86.6% acc, 0.819 Macro-F1, 0.987 AUROC, ECE 0.207 -> 0.020).
+    Interactive FastAPI + WebSocket studio with Gemini Live API voice-and-tone streaming, 16kHz PCM prosody telemetry, modality-disagreement gating, longitudinal personal baseline z-score tracking, and 6x6 confusion matrix. Live: multimodal-affect-sensing.onrender.com.
+
   Paperwork Navigator (#BuildHybridAI 2026 Hackathon Submission):
     Multi-platform (Web + iOS) app decoding 11 types of high-stakes documents (medical bills, immigration notices, debt-collection, eviction, IRS, SNAP/benefits, wage garnishment, parole/probation, child support, financial aid, job offers) using Firebase AI Logic hybrid inference (on-device Gemini Nano / Apple Foundation Models for instant private analysis, cloud Gemini only on explicit draft request).
     Grounded in a from-scratch 100% on-device BM25/TF-IDF retrieval engine over 12 government-sourced corpora (CMS, USCIS, FDCPA/CFPB, IRS, DOL, HHS, Title IV CFR) with primary-source citations, second-pass self-critique verification, OCR-correction review, on-device PII scrubbing, cross-document diffing, multilingual TTS/voice input, Firestore history, and custom UI.
