@@ -186,6 +186,7 @@ export const PROJECTS_DATA: Project[] = [
     tech: ["Python", "PyTorch", "Hugging Face Transformers", "XGBoost", "scikit-learn", "FastAPI", "WebSockets", "Gemini Live API"],
     github: "https://github.com/EyobelG/multimodal-affect-sensing",
     liveUrl: "https://multimodal-affect-sensing.onrender.com/",
+    image: "/projects/multimodal-affect-logo.png",
     impact: "Pairs strict speaker-disjoint validation and 10x ECE calibration improvement with a live voice-and-tone research interface for non-diagnostic affect benchmarking."
   },
   {
