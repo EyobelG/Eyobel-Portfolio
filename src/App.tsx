@@ -37,7 +37,6 @@ import { Typewriter, ScrambleText, BlurWords, ShinyText } from "./components/Tex
 import MathLab from "./components/MathLab";
 import ProjectGrid from "./components/ProjectGrid";
 import OpenSourceSection from "./components/OpenSourceSection";
-import GitHubGraph from "./components/GitHubGraph";
 import VisitorDistance from "./components/VisitorDistance";
 import ArchitectureDiagrams from "./components/ArchitectureDiagrams";
 import PublicationsSection from "./components/PublicationsSection";
@@ -641,7 +640,6 @@ export default function App() {
               </div>
             </div>
 
-            <GitHubGraph />
             <OpenSourceSection />
           </section>
 
