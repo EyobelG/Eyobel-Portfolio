@@ -606,6 +606,23 @@ export const PROJECTS_DATA: Project[] = [
     tech: ["Python", "Flask", "GPT-2", "Stylometry", "NLP"],
     github: "https://github.com/EyobelG/ai201-project4-provenance-guard-starter-v2026",
     impact: "Makes the blind spots of each AI-detection signal explicit - and treats signal disagreement as a real uncertainty finding, not noise to average away."
+  },
+  {
+    id: "proj-20",
+    title: "Gursha",
+    category: "Web Apps",
+    tags: ["iOS", "SwiftUI", "SwiftData", "Gemini", "AR", "SceneKit"],
+    description: "A native iOS app that teaches Ethiopian cooking hands-free - a deterministic recipe engine paired with a Gemini conversational layer that explains and translates but can never alter a step or amount.",
+    details: [
+      "Recipe state machine owns exact amounts, timers, and doneness cues; Gemini only explains, translates, and answers questions against that fixed state, never inventing or changing a step.",
+      "Hands-free cooking loop: natural voice narration/Q&A via the Gemini Live API, offline Apple Speech commands (next/back/repeat) that work without network, and concurrent step timers with voice announcements on completion.",
+      "Live camera-check flow - a photo of the pot mid-step is judged against the recipe's doneness cue by Gemini's vision model and the verdict is spoken aloud.",
+      "SwiftData-backed favorites, shopping list (auto-built and scaled from recipe ingredients), and schema.org/Recipe import from any URL, clearly flagged as user-imported versus validator-reviewed.",
+      "Independent serving-size and spice-level scaling (spice multiplier applies only to spice-scaling ingredients, not the whole recipe), plus a custom 3D hero scene built in SceneKit from procedural geometry and a particle system - no 3D asset files, no external model."
+    ],
+    tech: ["Swift", "SwiftUI", "SwiftData", "Firebase AI Logic (Gemini Live + Vision)", "AVFoundation", "SceneKit"],
+    github: "https://github.com/EyobelG/gursha",
+    impact: "Separates what a recipe app must never get wrong (amounts, steps, timers) from what an LLM is good at (explaining, translating, judging a photo) - so the AI layer helps without being trusted to cook."
   }
 ];
 
