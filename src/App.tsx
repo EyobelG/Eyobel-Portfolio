@@ -657,7 +657,7 @@ export default function App() {
               </div>
             </div>
             <p className="text-sm text-charcoal-light max-w-2xl">
-              Five diagrams, each drawing one real decision from a shipped project - not a component-tree inventory.
+              Six diagrams, each drawing one real decision from a shipped project - not a component-tree inventory.
             </p>
             <ArchitectureDiagrams />
           </section>

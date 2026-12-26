@@ -86,6 +86,61 @@ function InboundDiagram() {
   );
 }
 
+function ShardPilotDiagram() {
+  return (
+    <Diagram
+      viewBox="0 0 760 430"
+      label="A router writes to both source and target shards during migration using a version derived from the current fencing token; cutover is a compare-and-swap on that token, so a stalled coordinator holding a stale token is rejected instead of corrupting the live routing table."
+      caption={
+        <>
+          <b className="text-charcoal font-semibold">ShardPilot.</b> Cutover isn't a flag flip - it's a compare-and-swap
+          on a monotonic fencing token. A coordinator that stalls past its lease and wakes up still holding the old
+          token gets rejected instead of overwriting whichever coordinator already won, which is what actually
+          prevents split-brain during a live migration.
+        </>
+      }
+    >
+      {arrow}
+      <rect x="280" y="10" width="200" height="40" rx="8" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text x="380" y="35" textAnchor="middle" fontSize="12.5" fontWeight={600} fill="currentColor">Put(key, value)</text>
+
+      <line x1="380" y1="50" x2="380" y2="84" stroke="currentColor" strokeWidth="1.5" markerEnd="url(#arch-arrow)" />
+      <rect x="210" y="86" width="340" height="46" rx="8" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text x="380" y="106" textAnchor="middle" fontSize="11.5" fontWeight={600} fill="currentColor">Router</text>
+      <text x="380" y="123" textAnchor="middle" fontSize="10" fill="currentColor" opacity={0.65}>writeVer = (fencingToken &lt;&lt; 32) | seq</text>
+
+      <line x1="320" y1="132" x2="200" y2="172" stroke="currentColor" strokeWidth="1.5" markerEnd="url(#arch-arrow)" />
+      <line x1="440" y1="132" x2="560" y2="172" className="text-tufts-blue" stroke="currentColor" strokeWidth="1.5" markerEnd="url(#arch-arrow)" />
+
+      <rect x="40" y="174" width="680" height="110" rx="10" className="text-tufts-blue" fill="currentColor" fillOpacity={0.06} stroke="currentColor" strokeDasharray="3 4" strokeWidth="1.2" />
+      <text x="58" y="194" fontSize="9.5" letterSpacing="0.06em" className="text-tufts-blue" fill="currentColor">DUAL_WRITE</text>
+
+      <rect x="80" y="210" width="240" height="56" rx="8" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text x="200" y="232" textAnchor="middle" fontSize="11.5" fontWeight={600} fill="currentColor">Source shard</text>
+      <text x="200" y="250" textAnchor="middle" fontSize="10" fill="currentColor" opacity={0.65}>accepts writeVer &gt;= local version</text>
+
+      <rect x="440" y="210" width="240" height="56" rx="8" className="text-tufts-blue" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text x="560" y="232" textAnchor="middle" fontSize="11.5" fontWeight={600} fill="currentColor">Target shard</text>
+      <text x="560" y="250" textAnchor="middle" fontSize="10" fill="currentColor" opacity={0.65}>backfill + live writes converge</text>
+
+      <line x1="380" y1="284" x2="380" y2="304" stroke="currentColor" strokeWidth="1.5" markerEnd="url(#arch-arrow)" />
+      <rect x="210" y="306" width="340" height="42" rx="8" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text x="380" y="332" textAnchor="middle" fontSize="11" fontWeight={600} fill="currentColor">VERIFY: row count + CRC32 match</text>
+
+      <line x1="320" y1="348" x2="200" y2="366" stroke="currentColor" strokeWidth="1.5" markerEnd="url(#arch-arrow)" />
+      <line x1="440" y1="348" x2="560" y2="366" className="text-tufts-blue" stroke="currentColor" strokeWidth="1.5" markerEnd="url(#arch-arrow)" />
+
+      <rect x="60" y="368" width="280" height="54" rx="8" fill="none" strokeDasharray="3 3" stroke="currentColor" strokeWidth="1.3" opacity={0.65} />
+      <text x="200" y="390" textAnchor="middle" fontSize="10.5" fontWeight={600} fill="currentColor" opacity={0.75}>CAS(token=N) from a stale coordinator</text>
+      <text x="200" y="408" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity={0.6}>token already N+1 &rarr; rejected, no-op</text>
+
+      <rect x="420" y="368" width="280" height="54" rx="8" className="text-tufts-blue" fill="currentColor" fillOpacity={0.1} stroke="currentColor" strokeWidth="1.8" />
+      <text x="560" y="390" textAnchor="middle" fontSize="10.5" fontWeight={700} fill="currentColor">CAS(token=N &rarr; N+1) wins</text>
+      <text x="560" y="408" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity={0.75}>primary flips to target, atomically</text>
+    </Diagram>
+  );
+}
+
 function QuantFolioDiagram() {
   return (
     <Diagram
@@ -295,6 +350,7 @@ export default function ArchitectureDiagrams() {
     <div className="space-y-10">
       <PaperworkNavigatorDiagram />
       <AgenticRagDiagram />
+      <ShardPilotDiagram />
       <InboundDiagram />
       <QuantFolioDiagram />
       <CoReadDiagram />

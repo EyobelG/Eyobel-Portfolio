@@ -302,6 +302,25 @@ export const PROJECTS_DATA: Project[] = [
     impact: "Enforces authorization at the database boundary via 22 RLS policies so no application-route omission can leak user rows."
   },
   {
+    id: "proj-shardpilot",
+    title: "ShardPilot: Predictive Database Infrastructure",
+    category: "Systems",
+    metricBadge: "9x less migration volume · 0 false positives",
+    tags: ["Distributed Systems", "Go", "gRPC", "PostgreSQL", "Chaos Testing", "ML Forecasting"],
+    description:
+      "Built a distributed database platform combining a Go query router and live shard-migration coordinator, resource-capped PostgreSQL 16 shards, a Python/gRPC predictive sharding (PAS) ML engine, and a Next.js control console.",
+    details: [
+      "Implemented a zero-downtime live migration state machine (PLANNED -> BACKFILL -> DUAL_WRITE -> VERIFY -> CUTOVER -> CLEANUP) guarded by monotonic fencing tokens and advisory leases, so a stalled coordinator that resumes after a lease timeout can't commit a stale cutover.",
+      "Verified zero lost writes under target-shard crash mid-backfill, injected network latency during dual-write, and coordinator-restart-mid-cutover, via a dedicated Go chaos test suite (chaos/chaos_test.go).",
+      "Built a Python cost-aware placement optimizer (Objective = LoadImbalance(predicted) + lambda * MigrationCost) with hysteresis and per-range cooldowns, benchmarked against Static, Consistent-Hash, and Reactive-threshold baselines plus an Oracle hindsight-optimal upper bound for regret measurement.",
+      "PAS cuts migration volume 9x versus Reactive rebalancing (2.0 MB vs. 18.0 MB) with 0 false-positive migrations, at p99 tail latency within 2.6% of Reactive, measured under Zipfian + flash-crowd synthetic workloads against real cgroup-capped Postgres containers.",
+      "Wired a Next.js control console directly to the router's live /api/* endpoints (topology, health, migrations) so triggering a migration in the UI runs the real state machine against the real routing table, not a mock."
+    ],
+    tech: ["Go", "Python", "gRPC", "Protocol Buffers", "PostgreSQL 16", "Next.js", "TypeScript", "Prometheus", "Docker Compose"],
+    github: "https://github.com/EyobelG/shardpilot",
+    impact: "Zero lost writes under chaos testing (shard crash, injected latency, coordinator restart mid-cutover) via fencing-token dual-write; ML-driven rebalancing cuts migration volume 9x vs. a reactive threshold baseline with 0 false positives."
+  },
+  {
     id: "proj-raft",
     title: "Project Raft",
     category: "Systems",
