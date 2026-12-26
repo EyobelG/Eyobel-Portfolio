@@ -171,7 +171,7 @@ export const PUBLICATIONS_DATA: Publication[] = [
 export const PROJECTS_DATA: Project[] = [
   {
     id: "proj-multimodal-affect",
-    title: "Multimodal Affect & Mental-Health Sensing Studio",
+    title: "Affect & Mental-Health Sensing",
     category: "Machine Learning",
     metricBadge: "0.987 AUROC · ECE 0.020",
     tags: ["Multimodal ML", "Gemini Live API", "Calibration (ECE)", "Zero-Leakage CV"],

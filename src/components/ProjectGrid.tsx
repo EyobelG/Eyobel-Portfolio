@@ -279,7 +279,7 @@ function BentoProjectCard({
               </div>
             </div>
 
-            <h4 className={`font-serif ${featured ? "text-2xl" : "text-xl"} text-charcoal font-semibold group-hover:text-williams-purple dark:group-hover:text-williams-gold transition-colors mb-2 leading-snug`}>
+            <h4 className={`font-serif ${featured ? "text-2xl" : "text-xl"} text-charcoal font-semibold group-hover:text-williams-purple dark:group-hover:text-williams-gold transition-colors mb-2 leading-snug line-clamp-2`}>
               {project.title}
             </h4>
             {project.id === "proj-scoop-site" && (
